@@ -183,7 +183,7 @@ export default function SearchPalette() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Search posts, frameworks, interview questions…"
+            placeholder="Search posts, frameworks, questions…"
             role="combobox"
             aria-expanded="true"
             aria-controls="search-results"

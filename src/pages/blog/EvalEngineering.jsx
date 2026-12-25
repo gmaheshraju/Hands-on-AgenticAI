@@ -655,7 +655,7 @@ function FrameworksPanel() {
         <Pill type="red">Final-answer eval only</Pill> The default trap. Your pass rate looks fine while token cost silently triples, latency creeps past the SLO from extra tool round-trips, and a subtle tool-schema change makes the agent take a longer path to the same answer. You find out from the bill, not the eval.
       </Decision></FadeIn>
 
-      <FadeIn delay={400}><Insight tag="Interview signal">
+      <FadeIn delay={400}><Insight tag="What good looks like">
         When asked "how would you evaluate an agent?", the weak answer is "check if the final output is correct." The strong answer names all three layers (outcome, trajectory, and component) and then says which one you'd reach for first: start with outcome eval because it's cheapest and maps to user value, add trajectory eval when cost or latency regresses without the answer changing, and add component evals once you need to localize <em>which</em> capability broke. Knowing the layers is table stakes; knowing the order to add them is the Staff+ signal.
       </Insight></FadeIn>
     </div>

@@ -586,8 +586,7 @@ function FineTuningPanel() {
           infra, limited customization. Availability is provider-specific and moves: some frontier
           models expose a first-party tuning endpoint, others only offer it through a cloud partner,
           and the newest flagship is usually the last to get it. Confirm against the provider&apos;s
-          current docs before you put it in a design doc; the interview answer that scores is
-          &quot;I&apos;d check what&apos;s tunable today,&quot; not a memorized price.</p>
+          current docs before you put it in a design doc; check what is tunable today instead of trusting a price you remember.</p>
       </Decision>
 
       <Decision question="SFT vs preference optimization (DPO / GRPO): which knob are you turning?">
@@ -630,7 +629,7 @@ function FineTuningPanel() {
           produce actually correct outputs. The cost difference is 5x but the quality difference is 50x.</p>
         <p><Pill type="amber">Synthetic data</Pill> Use a large model to generate training data for a
           smaller one. The old rule, &quot;the student can never exceed the teacher,&quot;
-          is no longer true as stated, and saying it in an interview dates you. Distillation plus
+          is no longer true as stated. Distillation plus
           <em> filtering</em> routinely beats the teacher on a narrow task: generate many candidates,
           keep only the ones that pass a verifier (tests, schema, a known answer), and train on the
           survivors. You are distilling the teacher&apos;s <em>best</em> sampled behavior, not its

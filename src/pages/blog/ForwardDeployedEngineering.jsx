@@ -552,8 +552,7 @@ function AppliedPatternsPanel() {
 
       <FadeIn delay={60}>
         <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.7, marginBottom: 4, marginTop: 24 }}>
-          &ldquo;Product leverage&rdquo; sounds abstract until you make it a number. In an interview, don&rsquo;t just name the
-          metric; show how you&rsquo;d instrument it. Log the effort split per engagement (hand-built vs configured on
+          &ldquo;Product leverage&rdquo; sounds abstract until you make it a number. Naming the metric is easy; instrument it. Log the effort split per engagement (hand-built vs configured on
           the platform) and two signals fall out: <strong>speedup</strong> (is FDE&nbsp;#N faster than #1?) and{' '}
           <strong>configured share</strong> (is the product absorbing the custom work?). Rising both = the gravel road is
           paving itself.
@@ -565,7 +564,7 @@ function AppliedPatternsPanel() {
       </FadeIn>
 
       <FadeIn delay={180}>
-        <Insight tag="Why this lands in an interview">
+        <Insight tag="Why this matters">
           Speedup without rising configured-share is a trap: an FDE can ship faster just by cutting corners or reusing their
           own scripts. That&rsquo;s personal skill, not <em>product</em> leverage, and it doesn&rsquo;t transfer to FDE&nbsp;#11.
           The compounding signal is configured-share climbing across accounts, because that means the platform, not the

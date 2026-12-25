@@ -352,7 +352,7 @@ function EmbeddingsPanel() {
         <br /><br />
         <strong>Hard rule:</strong> Use the SAME model, and the same <em>snapshot</em>, for indexing and querying. Mixing models produces garbage: the vector spaces don't align. This is also why embedding choice is the highest-switching-cost decision in the stack. Re-embedding 50M chunks is a migration project, not a config change. Budget for it by keeping raw chunk text next to the vectors, so a re-index never requires re-fetching source documents.
         <br /><br />
-        <strong>Interview framing:</strong> "I'd shortlist two, embed a 1-2k-query slice of our real traffic, and compare recall@10 on <em>our</em> data. MTEB is a tiebreaker, not the decision. Public benchmarks are averages over domains that are not mine."
+        <strong>How I would choose:</strong> "I'd shortlist two, embed a 1-2k-query slice of our real traffic, and compare recall@10 on <em>our</em> data. MTEB is a tiebreaker, not the decision. Public benchmarks are averages over domains that are not mine."
       </Decision></FadeIn>
 
       <FadeIn delay={80}><Decision question="Dimensions: bigger isn't always better">
@@ -557,7 +557,7 @@ function PitfallsPanel() {
       </Decision></FadeIn>
 
       <FadeIn delay={160}><Decision question="Agentic RAG: when single-shot retrieval isn't enough">
-        Everything above describes <strong>single-shot RAG</strong>: embed the query once, retrieve once, generate once. That's the right default. But by 2026 the frontier question in RAG interviews is: "What do you do when one retrieval pass can't answer the query?" The answer is <strong>agentic RAG</strong>: the LLM controls retrieval as a tool inside a loop, rather than retrieval being a fixed preprocessing step.
+        Everything above describes <strong>single-shot RAG</strong>: embed the query once, retrieve once, generate once. That's the right default. But by 2026 the frontier question in RAG is: "What do you do when one retrieval pass can't answer the query?" The answer is <strong>agentic RAG</strong>: the LLM controls retrieval as a tool inside a loop, rather than retrieval being a fixed preprocessing step.
         <br /><br />
         <Pill type="green">Query decomposition</Pill> "Compare our refund policy to our competitor's SLA terms" is really two retrievals over two sub-corpora. A planner LLM splits the query, retrieves for each sub-question independently, then synthesizes. Single-shot embeds the whole thing and retrieves a muddled average of both topics.
         <br /><br />

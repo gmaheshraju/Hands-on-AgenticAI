@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GROUPS, PARTS, PART } from './parts';
 import { GROUP_COLOR, KIND_COLOR } from './palette';
+import { FIXES } from './fixes';
+import { FixIt, Fixed } from './FixIt';
 import { reducedMotion, useMachineScene } from './useMachineScene';
 import { KINDS, WINDOWS, dollars, firstDifference, k, simulate, verdict } from './model';
 
@@ -27,6 +29,10 @@ export default function AgentMachine() {
   const [guess, setGuess] = useState(null);
   const [pulledOnce, setPulledOnce] = useState(false); // the extra controls wait for this
 
+  const [tried, setTried] = useState([]); // fixes tried on the current failure
+  const [kept, setKept] = useState(null); // the part that was just fixed
+  const [fixed, setFixed] = useState([]); // every part fixed on this visit
+
   const missing = useMemo(() => (secret ? [secret] : pulled), [secret, pulled]);
   const run = useMemo(() => simulate({ pulled: missing, windowK }), [missing, windowK]);
   const whole = useMemo(() => simulate({ windowK }), [windowK]);
@@ -36,6 +42,7 @@ export default function AgentMachine() {
   const solved = Boolean(secret) && guess === secret;
   const traced = !pulled.includes('trace') || Boolean(secret);
   const result = verdict(run, whole);
+  const fixing = finished && !secret && pulled.length === 1 && Boolean(FIXES[pulled[0]]) && (run.faults.length > 0 || pulled[0] === 'cache');
 
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -111,6 +118,8 @@ export default function AgentMachine() {
   const rebuild = useCallback((ids, w = windowK) => {
     setSecret(null);
     setGuess(null);
+    setTried([]);
+    setKept(null);
     setPulled(ids);
     setWindowK(w);
     remember(ids, w);
@@ -122,6 +131,20 @@ export default function AgentMachine() {
     setI(blindOnly ? 0 : Math.max(0, at - 1));
     setPlaying(!reducedMotion());
   }, [windowK]);
+
+  // Try a fix on the failure in front of us. The right one goes in and the run plays on from there.
+  const tryFix = (n, choice) => {
+    const id = pulled[0];
+    track(`machine_fix_${id}_${choice.right ? 'right' : 'wrong'}`);
+    if (!choice.right) { setTried((was) => [...was.filter((x) => x !== n), n]); return; }
+    setKept(id);
+    setTried([]);
+    setFixed((was) => (was.includes(id) ? was : [...was, id]));
+    setPulled([]);
+    remember([], windowK);
+    setI(reducedMotion() ? whole.events.length - 1 : Math.max(0, firstDifference(run, whole) - 1));
+    setPlaying(!reducedMotion());
+  };
 
   const press = (id) => {
     if (secret) {
@@ -140,6 +163,8 @@ export default function AgentMachine() {
     setPulledOnce(true);
     setSecret(pool[Math.floor(Math.random() * pool.length)].id);
     setGuess(null);
+    setTried([]);
+    setKept(null);
     setPulled([]);
     setWindowK(32);
     remember([], 32);
@@ -247,7 +272,7 @@ export default function AgentMachine() {
             <p className="am__detail">Run it once with every part fitted, about a minute. Or go straight to breaking it:</p>
             <FirstPulls onPull={press} />
           </div>
-        ) : (
+        ) : !fixing && !(kept && finished) && (
         <div className={`am__now am__now--${ev.tone}`} aria-live={playing ? 'off' : 'polite'}>
           <p className="am__where">{STATION[ev.at]}</p>
           <h3 className="am__title">{ev.title}</h3>
@@ -255,14 +280,14 @@ export default function AgentMachine() {
         </div>
         )}
 
-        {finished && !secret && (
+        {finished && !secret && !kept && (
           <div className={`am__verdict am__verdict--${result.tone}`} role="status">
             <p className="am__where">How it ended</p>
             <p className="am__title">{result.title}</p>
             {traced && run.faults.length > 1 && <ul>{run.faults.map((f) => <li key={f.text}>{f.text}</li>)}</ul>}
             <p className="am__detail">{result.text}</p>
             {!pulledOnce && <FirstPulls onPull={press} />}
-            {pulled.length > 0 && result.tone === 'bad' && (
+            {pulled.length > 1 && result.tone === 'bad' && (
               <p className="am__invite">
                 Could this happen to your agent?{' '}
                 <Link to={`/work-with-me?part=${pulled[0]}`} className="link-draw" onClick={() => window.clarity?.('event', `machine_invite_${pulled[0]}`)}>Ask me to check it</Link>
@@ -270,6 +295,9 @@ export default function AgentMachine() {
             )}
           </div>
         )}
+
+        {fixing && <FixIt id={pulled[0]} tried={tried} onTry={tryFix} />}
+        {kept && <Fixed id={kept} fixed={fixed} ended={finished} onNext={(id) => { rebuild([id]); showStage(); }} />}
 
         {secret && (
           <div className={`am__verdict am__verdict--${solved ? 'ok' : 'info'}`} role="status">
@@ -289,7 +317,7 @@ export default function AgentMachine() {
           </div>
         )}
 
-        {!secret && pulled.length > 0 && (
+        {!secret && pulled.length > 0 && !fixing && (
           <div className="am__why">
             <p className="am__where">You pulled</p>
             {pulled.slice(-1).map((id) => (
@@ -302,7 +330,7 @@ export default function AgentMachine() {
           </div>
         )}
 
-        {!secret && pulledOnce && (pulled.length === 0 || finished) && (
+        {!secret && pulledOnce && !fixing && (pulled.length === 0 || finished) && (!kept || finished) && (
           <div className="am__why">
             <p className="am__where">Try</p>
             <button type="button" className="am__idea" onClick={hide}><strong>Find the fault</strong><span>We hide one, you read the trace</span></button>
@@ -314,7 +342,7 @@ export default function AgentMachine() {
           </div>
         )}
 
-        {pulledOnce && !secret && <fieldset className="am__window">
+        {pulledOnce && !secret && !fixing && !kept && <fieldset className="am__window">
           <legend>Context window</legend>
           {WINDOWS.map((w) => (
             <label key={w}>

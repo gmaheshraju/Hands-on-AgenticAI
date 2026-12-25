@@ -68,7 +68,7 @@ export default function HeroMachine() {
           {done && verdict(run, WHOLE).title}
         </p>
         <Link to={out ? `/visual-learning?pull=${out}` : '/visual-learning'} className="link-draw" onClick={() => window.clarity?.('event', 'home_machine_open')}>
-          {done ? 'See why, step by step' : 'Open the full machine'} <span aria-hidden="true">&rarr;</span>
+          {done ? 'See why, then fix it' : 'Open the full machine'} <span aria-hidden="true">&rarr;</span>
         </Link>
       </div>
     </div>

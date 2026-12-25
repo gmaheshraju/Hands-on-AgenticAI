@@ -113,5 +113,9 @@ export const WORDS = [
   ['Durable execution', 'Checkpoints, plus payments that are safe to retry.'],
   ['Agent to agent (A2A)', 'The subagent arrangement when the second agent belongs to another team or company.'],
   ['Agentic RAG', 'The policy search. The agent decides what to look up, reads it, and may look again.'],
+  ['Sandbox', 'A walled-off computer for the agent to work in. The gate decides what it may ask for. The sandbox limits the damage when the gate is wrong.'],
+  ['Approval fatigue', 'What happens when people are asked too often. They stop reading and click yes.'],
+  ['Self-improving agent', 'The “Now fix it” loop, run by software: find a failure, try a fix, keep it only if the old cases still pass. A person still approves the change.'],
+  ['Meta-harness', 'One level up: ordinary code that runs several agents in order, checks what each hands over, and decides when to stop.'],
   ['LLM as judge', 'The refuter during a run. The same idea also scores cases inside evals.'],
 ];

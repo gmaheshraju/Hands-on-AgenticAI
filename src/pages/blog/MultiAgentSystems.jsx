@@ -526,11 +526,11 @@ function CoordinationPanel() {
         <br /><br />
         <strong>The hard constraint: agent steps must be idempotent, or replay double-charges you.</strong> If step 3 already placed an order or sent an email, re-running it on resume is a real-world bug, not just wasted tokens. Wrap side-effecting tool calls in an idempotency key (dedupe on a request ID) so replaying a completed step is a no-op. This is the exactly-once problem from distributed messaging, and agents don't get a pass on it.
         <br /><br />
-        <strong>What to say in an interview:</strong> "I'd model the workflow as a state machine persisted after each step, make tool calls idempotent, and let the orchestrator be crash-recoverable by construction, not retry logic bolted on after the fact." That reframes reliability from a prompt problem into a distributed-systems problem, which is the level the question is testing.
+        <strong>In one sentence:</strong> "I'd model the workflow as a state machine persisted after each step, make tool calls idempotent, and let the orchestrator be crash-recoverable by construction, not retry logic bolted on after the fact." That reframes reliability from a prompt problem into a distributed-systems problem, which is the level the question is testing.
       </Decision></FadeIn>
 
       <FadeIn delay={400}><Decision question="A multi-agent run gives a great answer on Monday and a wrong one on Tuesday with the same input. How do you debug and evaluate it?">
-        <Pill type="amber">The hardest operational question</Pill> Non-determinism is the tax you pay for multi-agent systems. The same prompt produces different routing, different sub-agent decompositions, and different merges across runs. You cannot debug this with a stack trace, and you cannot evaluate it with a single golden output. Interviewers ask this to see whether you treat agents as software (observable, testable) or as magic (re-run and hope).
+        <Pill type="amber">The hardest operational question</Pill> Non-determinism is the tax you pay for multi-agent systems. The same prompt produces different routing, different sub-agent decompositions, and different merges across runs. You cannot debug this with a stack trace, and you cannot evaluate it with a single golden output. It shows whether a team treats agents as software (observable, testable) or as magic (re-run and hope).
         <br /><br />
         <strong>1. Trace the trajectory, not just the output.</strong> Emit a structured span for every step: the router's decision and why, each sub-agent's inputs/tools/outputs, and the merge. Use OpenTelemetry's GenAI conventions (or LangSmith/Langfuse/Braintrust) so one <code>trace_id</code> ties the whole run together. When Tuesday's answer is wrong, you diff Monday's trace against Tuesday's and the divergence point is visible. Usually the router picked a different specialist, or one sub-agent got a truncated handoff.
         <br /><br />
@@ -548,7 +548,7 @@ function CoordinationPanel() {
         <br /><br />
         <strong>2. Verify with a check the worker didn't write.</strong> Re-run the test suite yourself in the orchestrator (deterministic, ideal), or run a verifier agent whose only job is to refute the claim: "Here is the claim and the artifact. Try to prove it false." Asking a fresh context to refute is much more reliable than asking the original agent "are you sure?" The original will defend its own work with the same confidence it fabricated it.
         <br /><br />
-        <strong>3. Make the default distrust, scaled by blast radius.</strong> Read-only research output can ship on artifact checks alone. Code changes need a deterministic re-verification (build + tests). Anything that mutates external state should require evidence <em>before</em> the mutation, not an apology after. The design smell to name in an interview: any pipeline where one agent's unverified claim is another agent's ground truth.
+        <strong>3. Make the default distrust, scaled by blast radius.</strong> Read-only research output can ship on artifact checks alone. Code changes need a deterministic re-verification (build + tests). Anything that mutates external state should require evidence <em>before</em> the mutation, not an apology after. The design smell to look for: any pipeline where one agent's unverified claim is another agent's ground truth.
       </Decision></FadeIn>
 
       <FadeIn delay={560}><Insight tag="Handoff contracts">

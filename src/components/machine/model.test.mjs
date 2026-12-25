@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PARTS, PART } from './parts.js';
+import { FIXES, FIXABLE, choices } from './fixes.js';
 import { simulate, verdict, firstDifference, WINDOWS } from './model.js';
 
 const ids = PARTS.map((p) => p.id);
@@ -62,4 +63,16 @@ test('all 8,192 machines at every window size obey the physics', () => {
 
 test('copy exists for every part', () => {
   for (const id of ids) for (const f of ['name', 'aka', 'what', 'gone', 'ask', 'link']) assert.ok(PART[id][f], `${id}.${f}`);
+});
+
+test('every failure can be fixed, and only one choice survives all three jobs', () => {
+  assert.deepEqual([...FIXABLE].sort(), ids.filter((id) => id !== 'trace').sort());
+  for (const id of FIXABLE) {
+    const list = choices(id);
+    assert.equal(list.length, 3, id);
+    assert.equal(FIXES[id].jobs.length, 3, id);
+    for (const c of list) assert.equal(c.holds.length, 3, id);
+    assert.deepEqual(list.filter((c) => c.holds.every(Boolean)).map((c) => c.right), [true], id);
+  }
+  assert.equal(new Set(FIXABLE.map((id) => choices(id).findIndex((c) => c.right))).size, 3);
 });

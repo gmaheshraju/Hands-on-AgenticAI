@@ -11,7 +11,7 @@ export default function VisualLearning() {
         <h1>Agentic visual learning</h1>
         <p>
           This is one AI agent, built from 13 parts around a model. Its job is to refund a $48 kettle.
-          Run it once, then pull a part out and see what goes wrong.
+          Run it once, pull a part out, see what goes wrong, and fix it.
         </p>
       </header>
 
@@ -58,7 +58,13 @@ export default function VisualLearning() {
           simulation plays the job and decides every number and every movement you see. It uses sample
           prices of ${PRICE.input} per million tokens in, ${PRICE.output} out, and ${PRICE.cached.toFixed(2)} for cached
           tokens. The failures are ordinary ones that agents have in production. A run with no stop
-          condition is ended after about {POWER_CUT} model calls.
+          condition is ended after about {POWER_CUT} model calls. The three jobs that test your fix are
+          written by hand to show why it holds or fails.
+        </p>
+        <p className="vl__lede vl__thanks">
+          Several lessons in “Now fix it” were shaped by the harness engineering videos
+          from <a href="https://www.youtube.com/@TheCarbonLayer" target="_blank" rel="noopener noreferrer" className="link-draw">TheCarbonLayer</a>,
+          which are well worth your time.
         </p>
       </section>
     </div>
