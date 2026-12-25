@@ -1,0 +1,77 @@
+/* ── The opening diagram of a post: its main path, readable at every size ── */
+.dgm__card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); padding: 20px 16px; box-shadow: var(--shadow-sm); }
+.dgm__head { margin-bottom: 18px; }
+.dgm__title { margin: 0; font: 600 var(--fs-title)/1.3 var(--font-body); color: var(--text-h); }
+.dgm__hint { margin: 2px 0 0; font-size: var(--fs-ui); line-height: 1.5; color: var(--text-muted); }
+.dgm__path { margin: 0; padding: 0; list-style: none; }
+.dgm__row { display: grid; gap: 0 10px; grid-template-columns: 1fr; }
+.dgm__row--2 { grid-template-columns: 1fr 1fr; }
+.dgm__row--2 .dgm__box { padding-inline: 12px; }
+.dgm__cell { display: flex; flex-direction: column; min-width: 0; }
+
+/* The arrow: a line, its label, and a head that lands on the box. */
+.dgm__into { position: relative; margin: 0; padding: 9px 0 13px 24px; min-height: 42px; flex: 1 0 auto; font-size: var(--fs-note); line-height: 1.4; color: var(--text-muted); overflow-wrap: anywhere; }
+.dgm__into::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 5px; width: 2px; background: var(--border-strong); }
+.dgm__into::after { content: ''; position: absolute; left: 7.5px; bottom: 5px; width: 7px; height: 7px; border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+.dgm__into--named::before { top: 9px; } /* not touching the box above: it may not come from there */
+/* Several boxes under one: a shared line down the side, and an elbow into each. */
+.dgm__row--branch { padding-left: 26px; }
+.dgm__row--branch .dgm__cell { position: relative; }
+.dgm__row--branch .dgm__into { padding: 9px 0 5px; min-height: 0; }
+.dgm__row--branch .dgm__into::before, .dgm__row--branch .dgm__into::after { display: none; }
+.dgm__row--branch .dgm__cell::before { content: ''; position: absolute; left: -15px; top: 0; bottom: 0; width: 2px; background: var(--border-strong); }
+.dgm__row--branch .dgm__cell:last-child::before { bottom: 29px; }
+.dgm__row--branch .dgm__cell::after { content: ''; position: absolute; left: -15px; bottom: 29px; width: 14px; height: 2px; background: var(--border-strong); }
+
+.dgm__box { display: block; width: 100%; min-height: 58px; padding: 10px 14px; text-align: left; cursor: pointer; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-h); font: 400 var(--fs-ui)/1.4 var(--font-body); transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.dgm__box strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.dgm__box span { display: block; font-size: var(--fs-note); color: var(--text-muted); overflow-wrap: anywhere; }
+.dgm__box:hover { border-color: var(--text-accent); }
+.dgm__box[aria-pressed="true"] { border-color: var(--text-accent); background: var(--bg-accent); box-shadow: inset 3px 0 0 var(--text-accent); }
+.dgm__back { margin: 6px 0 0; font-size: var(--fs-note); line-height: 1.4; color: var(--text-accent); overflow-wrap: anywhere; }
+
+/* What the picked box connects to. */
+.dgm__side { display: none; }
+.dgm__inline { margin-top: 10px; padding: 16px; border-radius: var(--radius-md); background: var(--bg-code); }
+.dgm__detail { animation: dgm-in 0.3s var(--ease) both; }
+.dgm__name { margin: 0; font: 600 var(--fs-read)/1.35 var(--font-body); color: var(--text-h); overflow-wrap: anywhere; }
+.dgm__notes { margin: 4px 0 0; font-size: var(--fs-ui); line-height: 1.5; color: var(--text-p); }
+.dgm__notes span { display: block; overflow-wrap: anywhere; }
+.dgm__dir { margin: 16px 0 2px; font: 600 var(--fs-note)/1.4 var(--font-body); color: var(--text-muted); }
+.dgm__detail ul { margin: 0; padding: 0; list-style: none; }
+.dgm__detail li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 1px 0 5px; border-top: 1px solid var(--border); }
+.dgm__detail li:first-child { border-top: 0; }
+.dgm__detail li button { min-height: 40px; padding: 6px 0; border: 0; background: none; cursor: pointer; text-align: left; font: 500 var(--fs-ui)/1.4 var(--font-body); color: var(--text-accent); overflow-wrap: anywhere; }
+.dgm__detail li button:hover { text-decoration: underline; }
+.dgm__detail li span { font-size: var(--fs-note); line-height: 1.4; color: var(--text-muted); overflow-wrap: anywhere; }
+@keyframes dgm-in { from { opacity: 0; transform: translateY(4px); } }
+
+.dgm__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 22px; }
+.dgm__foot span { font-size: var(--fs-note); color: var(--text-muted); }
+
+@media (min-width: 900px) {
+  .dgm__card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 0 36px; padding: 28px 32px; }
+  .dgm__card { grid-template-rows: auto auto 1fr; }
+  .dgm__head { grid-column: 1 / -1; }
+  .dgm__foot { align-self: start; }
+  .dgm__inline { display: none; }
+  .dgm__side { display: block; grid-column: 2; grid-row: 2 / span 2; }
+  .dgm__side .dgm__detail { position: sticky; top: 90px; padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-code); }
+}
+
+/* ── The complete drawing ── */
+.dgm-full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg-card); color: var(--text-h); overflow: hidden; }
+.dgm-full[open] { display: flex; flex-direction: column; animation: dgm-in 0.25s var(--ease) both; }
+html:has(.dgm-full[open]) { overflow: hidden; }
+.dgm-full__bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.dgm-full__bar p { flex: 1; margin: 0; font-size: var(--fs-ui); color: var(--text-muted); }
+.dgm-full__bar button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-h); cursor: pointer; font: 500 var(--fs-read)/1 var(--font-body); }
+.dgm-full__bar button:hover:not(:disabled) { border-color: var(--text-accent); }
+.dgm-full__bar button:disabled { opacity: 0.4; cursor: default; }
+.dgm-full__bar .dgm-full__close { background: var(--text-h); border-color: var(--text-h); color: var(--bg-card); font-size: var(--fs-ui); padding: 0 18px; }
+.dgm-full__pane { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; cursor: grab; outline-offset: -3px; }
+.dgm-full__pane:active { cursor: grabbing; }
+.dgm-full__pane svg { display: block; width: 100%; height: auto; user-select: none; }
+.dgm-full__pane .is-picked rect { stroke: var(--text-accent); stroke-width: 4; }
+@media (prefers-reduced-motion: reduce) { .dgm__detail, .dgm-full[open] { animation: none; } }

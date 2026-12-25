@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './styles/fonts.css'
 import './styles/global.css'
 import './styles/machine.css'
+import './styles/diagram.css'
 import App from './App.jsx'
 import { loadPage, pageForPath, NOT_FOUND_PAGE } from './routes/pages'
 

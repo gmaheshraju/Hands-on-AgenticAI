@@ -1009,11 +1009,6 @@ html { scroll-behavior: smooth; }
 
 /* figure chrome — matches the site's card language */
 .diagram { margin: 2.5rem 0; }
-.diagram__frame {
-  background: var(--bg-card); border: 1px solid var(--border, rgba(0,0,0,.08));
-  border-radius: 10px; padding: 14px; overflow-x: auto;
-}
-.diagram__frame svg { width: 100%; height: auto; display: block; min-width: 720px; }
 .diagram__caption {
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   margin-top: .6rem; font-size: var(--fs-ui); color: var(--text-muted, #6b7280);
