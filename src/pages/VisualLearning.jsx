@@ -61,11 +61,6 @@ export default function VisualLearning() {
           condition is ended after about {POWER_CUT} model calls. The three jobs that test your fix are
           written by hand to show why it holds or fails.
         </p>
-        <p className="vl__lede vl__thanks">
-          Several lessons in “Now fix it” were shaped by the harness engineering videos
-          from <a href="https://www.youtube.com/@TheCarbonLayer" target="_blank" rel="noopener noreferrer" className="link-draw">TheCarbonLayer</a>,
-          which are well worth your time.
-        </p>
       </section>
     </div>
   );

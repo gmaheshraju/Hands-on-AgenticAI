@@ -363,7 +363,6 @@
 .fix__dots i.is-on { background: var(--text-success); }
 @keyframes fix-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .fix__jobs li, .fix__why { animation: none; } }
-.vl__thanks { margin-top: 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ── Field notes */
