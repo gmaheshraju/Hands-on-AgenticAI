@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import guardrailsSvg from '../../../docs/diagrams/guardrails_v1/guardrails.svg?raw';
 import { SMALL_MODELS } from '../../data/facts';
 
@@ -656,7 +657,7 @@ function DefenseArchitectureDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <text x="390" y="22" textAnchor="middle" fontSize="14" fontWeight="400" fill="var(--text-h)" fontFamily="var(--font-display)">Defense-in-Depth Pipeline</text>
 
@@ -779,7 +780,7 @@ function DefenseArchitectureDiagram() {
           </marker>
         </defs>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

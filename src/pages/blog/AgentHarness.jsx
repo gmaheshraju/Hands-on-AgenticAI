@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import harnessSvg from '../../../docs/diagrams/agent_harness_v1/agent-harness.svg?raw';
 import { CLAUDE, SMALL_MODELS } from '../../data/facts';
 
@@ -224,7 +225,7 @@ function AgentLoopDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="lah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -305,7 +306,7 @@ function AgentLoopDiagram() {
         {/* Key bar */}
         <rect x="18" y="346" width="684" height="8" rx="4" fill="var(--text-accent)" opacity="0.15" />
       </svg>
-    </div>
+    </Picture>
   );
 }
 

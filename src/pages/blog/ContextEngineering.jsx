@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import contextEngineeringSvg from '../../../docs/diagrams/context_eng_v1/context-engineering.svg?raw';
 import { SMALL_MODELS } from '../../data/facts';
 
@@ -302,7 +303,7 @@ function ContextPipelineDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 740 420" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="ceh" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -434,7 +435,7 @@ function ContextPipelineDiagram() {
         <text x="70" y="392" fontSize="8" fill="var(--text-p)" fontFamily={f}>6 Sources → Token Budget → Priority Queue → Dedup + Compress + Order → Cached Context → LLM</text>
         <text x="30" y="404" fontSize="7" fill="var(--text-muted)" fontFamily={fm}>200K window ≠ 200K usable · Effective window ~60-80% of max · Signal density {'>'} raw volume</text>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

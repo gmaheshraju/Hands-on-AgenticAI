@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import multiAgentSvg from '../../../docs/diagrams/multi_agent_v1/multi-agent.svg?raw';
 
 const SUPERVISOR_CODE = `async function supervisorAgent(userMessage, specialists) {
@@ -246,7 +247,7 @@ function MultiAgentDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="mad" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -350,7 +351,7 @@ function MultiAgentDiagram() {
         <text x="30" y="358" fontSize="8" fontWeight="700" fill="var(--text-accent)" fontFamily={fm}>FLOW</text>
         <text x="70" y="358" fontSize="8" fill="var(--text-p)" fontFamily={f}>User → Supervisor routes to specialist → Specialist uses tools → Results flow back → Supervisor synthesizes final response</text>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

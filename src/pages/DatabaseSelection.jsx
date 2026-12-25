@@ -2,6 +2,7 @@ import { useState } from 'react';
 import TabNav from '../components/TabNav';
 import Decision, { Pill } from '../components/Decision';
 import Insight from '../components/Insight';
+import Picture from '../components/Picture';
 
 const TABS = ['0 Scale', '1 Access', '2 Joins', '3 Consistency', '4 Writes', '5 Profiles', '6 Anti-patterns', '7 Design Problem'];
 
@@ -232,7 +233,7 @@ function UrlShortenerDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -340,7 +341,7 @@ function UrlShortenerDiagram() {
           <text x="498" y="394" fontSize="8" fill="var(--text-p)" fontFamily={f}>CloudFront: 301 at edge, 60% offload</text>
         </g>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

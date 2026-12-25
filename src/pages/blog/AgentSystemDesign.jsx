@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import systemDesignSvg from '../../../docs/diagrams/system_design_v1/system-design.svg?raw';
 import { FRONTIER_MODELS } from '../../data/facts';
 
@@ -175,7 +176,7 @@ function AgentArchDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 740 520" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="bah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -345,7 +346,7 @@ function AgentArchDiagram() {
         <text x="70" y="490" fontSize="8" fill="var(--text-p)" fontFamily={f}>Query → Guard → Plan → Route Tools → Gather Context → LLM → Guard → Stream</text>
         <text x="30" y="502" fontSize="7" fill="var(--text-muted)" fontFamily={fm}>Agent loops 2-5x per complex query · Each iteration adds tool results to context window</text>
       </svg>
-    </div>
+    </Picture>
   );
 }
 
@@ -354,7 +355,7 @@ function RagPipelineDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="rah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -446,7 +447,7 @@ function RagPipelineDiagram() {
         <text x="380" y="298" fontSize="8" fontWeight="600" fill="var(--text-h)" fontFamily={f}>Latency budget</text>
         <text x="380" y="312" fontSize="8" fill="var(--text-p)" fontFamily={f}>Embed: 20ms · Search: 50ms · Rerank: 100ms · Total retrieval: &lt;200ms.</text>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

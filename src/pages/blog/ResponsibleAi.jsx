@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import responsibleAiSvg from '../../../docs/diagrams/responsible_ai_v1/responsible-ai.svg?raw';
 import { CHECKED } from '../../data/facts';
 
@@ -155,53 +156,55 @@ function GovernanceLifecycleSVG() {
   ];
 
   return (
-    <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', maxWidth: 760, display: 'block', margin: '24px auto' }}>
-      {/* Arrow connections */}
-      {steps.slice(0, -1).map((step, i) => (
-        <line key={`line-${i}`} x1={step.x + 35} y1={70} x2={steps[i + 1].x - 35} y2={70}
-          stroke="var(--text-muted)" strokeWidth="1.5" markerEnd="url(#arrowhead)" />
-      ))}
-      {/* Return arrow from Incident back to Design Review */}
-      <path d="M 695 70 Q 720 70 720 120 Q 720 210 380 210 Q 40 210 40 120 Q 40 70 60 70"
-        fill="none" stroke="var(--text-accent)" strokeWidth="1.5" strokeDasharray="6 3" markerEnd="url(#arrowAccent)" />
-      <text x="380" y="230" textAnchor="middle" fill="var(--text-accent)"
-        style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-mono)' }}>Post-mortem feeds next cycle</text>
+    <Picture>
+      <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', maxWidth: 760, display: 'block', margin: '24px auto' }}>
+        {/* Arrow connections */}
+        {steps.slice(0, -1).map((step, i) => (
+          <line key={`line-${i}`} x1={step.x + 35} y1={70} x2={steps[i + 1].x - 35} y2={70}
+            stroke="var(--text-muted)" strokeWidth="1.5" markerEnd="url(#arrowhead)" />
+        ))}
+        {/* Return arrow from Incident back to Design Review */}
+        <path d="M 695 70 Q 720 70 720 120 Q 720 210 380 210 Q 40 210 40 120 Q 40 70 60 70"
+          fill="none" stroke="var(--text-accent)" strokeWidth="1.5" strokeDasharray="6 3" markerEnd="url(#arrowAccent)" />
+        <text x="380" y="230" textAnchor="middle" fill="var(--text-accent)"
+          style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-mono)' }}>Post-mortem feeds next cycle</text>
 
-      {/* Arrow markers */}
-      <defs>
-        <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-          <polygon points="0 0, 8 3, 0 6" fill="var(--text-muted)" />
-        </marker>
-        <marker id="arrowAccent" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-          <polygon points="0 0, 8 3, 0 6" fill="var(--text-accent)" />
-        </marker>
-      </defs>
+        {/* Arrow markers */}
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--text-muted)" />
+          </marker>
+          <marker id="arrowAccent" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--text-accent)" />
+          </marker>
+        </defs>
 
-      {/* Step boxes */}
-      {steps.map((step, i) => {
-        const lines = step.label.split('\n');
-        return (
-          <g key={`step-${i}`}>
-            <rect x={step.x - 35} y={45} width={70} height={50} rx={8}
-              fill="var(--bg-card)" stroke={i === 6 ? 'var(--text-accent)' : 'var(--border-strong)'} strokeWidth={i === 6 ? 2 : 1.5} />
-            {lines.map((line, li) => (
-              <text key={li} x={step.x} y={lines.length === 1 ? 74 : 66 + li * 16}
-                textAnchor="middle" fill="var(--text-h)"
-                style={{ fontSize: 'var(--fs-note)', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
-                {line}
-              </text>
-            ))}
-            {subLabels[i] && subLabels[i].split('\n').map((sl, sli) => (
-              <text key={`sub-${sli}`} x={step.x} y={110 + sli * 13}
-                textAnchor="middle" fill="var(--text-muted)"
-                style={{ fontSize: 9, fontFamily: 'var(--font-mono)' }}>
-                {sl}
-              </text>
-            ))}
-          </g>
-        );
-      })}
-    </svg>
+        {/* Step boxes */}
+        {steps.map((step, i) => {
+          const lines = step.label.split('\n');
+          return (
+            <g key={`step-${i}`}>
+              <rect x={step.x - 35} y={45} width={70} height={50} rx={8}
+                fill="var(--bg-card)" stroke={i === 6 ? 'var(--text-accent)' : 'var(--border-strong)'} strokeWidth={i === 6 ? 2 : 1.5} />
+              {lines.map((line, li) => (
+                <text key={li} x={step.x} y={lines.length === 1 ? 74 : 66 + li * 16}
+                  textAnchor="middle" fill="var(--text-h)"
+                  style={{ fontSize: 'var(--fs-note)', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
+                  {line}
+                </text>
+              ))}
+              {subLabels[i] && subLabels[i].split('\n').map((sl, sli) => (
+                <text key={`sub-${sli}`} x={step.x} y={110 + sli * 13}
+                  textAnchor="middle" fill="var(--text-muted)"
+                  style={{ fontSize: 9, fontFamily: 'var(--font-mono)' }}>
+                  {sl}
+                </text>
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+    </Picture>
   );
 }
 

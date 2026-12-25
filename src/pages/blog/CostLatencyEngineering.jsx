@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import costLatencySvg from '../../../docs/diagrams/cost_latency_v1/cost-latency.svg?raw';
 import { CLAUDE, CHECKED, RERANK_PER_1K_SEARCHES, usd } from '../../data/facts';
 
@@ -183,33 +184,35 @@ function CostWaterfall() {
   const maxCost = Math.max(...items.map(i => i.cost));
 
   return (
-    <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24 }}>
-      <text x="350" y="24" textAnchor="middle" fill="var(--text-h)" fontSize="14" fontFamily="var(--font-display)" fontWeight="600">
-        Cost per Conversation Breakdown
-      </text>
-      <text x="350" y="42" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">
-        Total: ~$0.024 per conversation ({CLAUDE.sonnet.short}-class pricing)
-      </text>
-      {items.map((item, i) => {
-        const y = 65 + i * 42;
-        const barWidth = (item.cost / maxCost) * 400;
-        return (
-          <g key={item.label}>
-            <text x="145" y={y + 16} textAnchor="end" fill="var(--text-p)" fontSize="12" fontFamily="var(--font-body)">
-              {item.label}
-            </text>
-            <rect x="155" y={y + 2} width={barWidth} height="22" rx="3" fill={item.color} opacity="0.8" />
-            <text x={165 + barWidth} y={y + 17} fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">
-              ${item.cost.toFixed(4)} ({(item.cost / 0.036 * 100).toFixed(0)}%)
-            </text>
-          </g>
-        );
-      })}
-      <line x1="155" y1="58" x2="155" y2="272" stroke="var(--border)" strokeWidth="1" />
-      <text x="350" y="268" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">
-        Output tokens dominate: 3-5x more expensive than input on most providers
-      </text>
-    </svg>
+    <Picture>
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24 }}>
+        <text x="350" y="24" textAnchor="middle" fill="var(--text-h)" fontSize="14" fontFamily="var(--font-display)" fontWeight="600">
+          Cost per Conversation Breakdown
+        </text>
+        <text x="350" y="42" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">
+          Total: ~$0.024 per conversation ({CLAUDE.sonnet.short}-class pricing)
+        </text>
+        {items.map((item, i) => {
+          const y = 65 + i * 42;
+          const barWidth = (item.cost / maxCost) * 400;
+          return (
+            <g key={item.label}>
+              <text x="145" y={y + 16} textAnchor="end" fill="var(--text-p)" fontSize="12" fontFamily="var(--font-body)">
+                {item.label}
+              </text>
+              <rect x="155" y={y + 2} width={barWidth} height="22" rx="3" fill={item.color} opacity="0.8" />
+              <text x={165 + barWidth} y={y + 17} fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">
+                ${item.cost.toFixed(4)} ({(item.cost / 0.036 * 100).toFixed(0)}%)
+              </text>
+            </g>
+          );
+        })}
+        <line x1="155" y1="58" x2="155" y2="272" stroke="var(--border)" strokeWidth="1" />
+        <text x="350" y="268" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">
+          Output tokens dominate: 3-5x more expensive than input on most providers
+        </text>
+      </svg>
+    </Picture>
   );
 }
 

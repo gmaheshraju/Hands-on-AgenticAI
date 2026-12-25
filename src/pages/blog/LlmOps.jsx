@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import llmopsSvg from '../../../docs/diagrams/llmops_v1/llmops.svg?raw';
 import { CLAUDE, CHECKED, usd, cacheWrite } from '../../data/facts';
 
@@ -400,7 +401,7 @@ function LLMOpsArchDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 740 370" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <text x="370" y="22" textAnchor="middle" fontSize="14" fontWeight="400" fill="var(--text-h)" fontFamily="var(--font-display)">LLMOps Model Routing Architecture</text>
 
@@ -500,7 +501,7 @@ function LLMOpsArchDiagram() {
           </marker>
         </defs>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

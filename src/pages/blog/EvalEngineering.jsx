@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import evalEngineeringSvg from '../../../docs/diagrams/eval_engineering_v1/eval-engineering.svg?raw';
 import { SMALL_MODELS, CLAUDE } from '../../data/facts';
 
@@ -472,7 +473,7 @@ function EvalPipelineDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 740 420" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <text x="370" y="22" textAnchor="middle" fontSize="14" fontWeight="400" fill="var(--text-h)" fontFamily="var(--font-display)">Eval Pipeline Architecture</text>
 
@@ -587,7 +588,7 @@ function EvalPipelineDiagram() {
           </marker>
         </defs>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import toolUseSvg from '../../../docs/diagrams/tool_use_v1/tool-use.svg?raw';
 
 const TOOL_SCHEMA_CODE = `const tools = [
@@ -521,7 +522,7 @@ function PermissionsDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="tfa" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -593,7 +594,7 @@ function PermissionsDiagram() {
         <rect x="530" y="232" width="110" height="36" rx="8" fill="#C925D1" opacity="0.08" stroke="#C925D1" strokeWidth="1.2" />
         <text x="585" y="254" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--text-h)" fontFamily={f}>Audit Log</text>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

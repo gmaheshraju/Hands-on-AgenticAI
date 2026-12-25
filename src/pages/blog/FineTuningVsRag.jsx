@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import finetuneVsRagSvg from '../../../docs/diagrams/finetune_vs_rag_v1/finetune-vs-rag.svg?raw';
 import { CLAUDE, usd } from '../../data/facts';
 
@@ -298,7 +299,7 @@ function DecisionTreePanel() {
       </Decision>
 
       <FadeIn delay={200}>
-        <div style={{ margin: '32px 0', overflowX: 'auto' }}>
+        <Picture>
           <svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', maxWidth: 780, display: 'block', margin: '0 auto' }}>
             {/* Root */}
             <rect x="290" y="10" width="200" height="36" rx="8" fill="var(--bg-card)" stroke="var(--border-strong)" strokeWidth="1.5" />
@@ -392,7 +393,7 @@ function DecisionTreePanel() {
               Start here. Answer each question top-down. First leaf you hit is your starting approach.
             </text>
           </svg>
-        </div>
+        </Picture>
       </FadeIn>
 
       <Insight>

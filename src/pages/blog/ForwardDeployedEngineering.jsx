@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import forwardDeployedSvg from '../../../docs/diagrams/forward_deployed_v1/forward-deployed.svg?raw';
 
 const TABS = ['The FDE Model', 'Team Structure', 'FDE vs SaaS', 'The AI Playbook', 'In Practice'];
@@ -180,72 +181,74 @@ function FDEModelPanel() {
       />
 
       <FadeIn>
-        <svg viewBox="0 0 760 320" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24, borderRadius: 'var(--radius-md)', background: 'var(--bg-code)', padding: 20 }}>
-          <text x="380" y="24" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">THE FDE OPERATING MODEL</text>
+        <Picture>
+          <svg viewBox="0 0 760 320" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24, borderRadius: 'var(--radius-md)', background: 'var(--bg-code)', padding: 20 }}>
+            <text x="380" y="24" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">THE FDE OPERATING MODEL</text>
 
-          {/* Customer Site */}
-          <rect x="20" y="50" width="340" height="240" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" strokeDasharray="6 3" />
-          <text x="40" y="74" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="0.08em">CUSTOMER SITE</text>
+            {/* Customer Site */}
+            <rect x="20" y="50" width="340" height="240" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" strokeDasharray="6 3" />
+            <text x="40" y="74" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="0.08em">CUSTOMER SITE</text>
 
-          {/* FDE */}
-          <rect x="50" y="100" width="130" height="60" rx="8" fill="var(--bg-accent)" stroke="var(--text-accent)" strokeWidth="1.5" />
-          <text x="115" y="126" textAnchor="middle" fill="var(--text-accent)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">FDE</text>
-          <text x="115" y="144" textAnchor="middle" fill="var(--text-p)" fontSize="10" fontFamily="var(--font-mono)">embedded eng</text>
+            {/* FDE */}
+            <rect x="50" y="100" width="130" height="60" rx="8" fill="var(--bg-accent)" stroke="var(--text-accent)" strokeWidth="1.5" />
+            <text x="115" y="126" textAnchor="middle" fill="var(--text-accent)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">FDE</text>
+            <text x="115" y="144" textAnchor="middle" fill="var(--text-p)" fontSize="10" fontFamily="var(--font-mono)">embedded eng</text>
 
-          {/* Client Team */}
-          <rect x="210" y="100" width="130" height="60" rx="8" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
-          <text x="275" y="126" textAnchor="middle" fill="var(--text-h)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">Client Team</text>
-          <text x="275" y="144" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">domain experts</text>
+            {/* Client Team */}
+            <rect x="210" y="100" width="130" height="60" rx="8" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
+            <text x="275" y="126" textAnchor="middle" fill="var(--text-h)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">Client Team</text>
+            <text x="275" y="144" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">domain experts</text>
 
-          {/* Arrow FDE -> Client */}
-          <line x1="180" y1="130" x2="210" y2="130" stroke="var(--text-accent)" strokeWidth="1.5" markerEnd="url(#arrowFDE)" />
+            {/* Arrow FDE -> Client */}
+            <line x1="180" y1="130" x2="210" y2="130" stroke="var(--text-accent)" strokeWidth="1.5" markerEnd="url(#arrowFDE)" />
 
-          {/* Prototype */}
-          <rect x="50" y="190" width="290" height="50" rx="8" fill="var(--bg-code)" stroke="var(--border)" strokeWidth="1" />
-          <text x="195" y="212" textAnchor="middle" fill="var(--text-h)" fontSize="11" fontWeight="600" fontFamily="var(--font-display)">Rapid Prototype</text>
-          <text x="195" y="228" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">&ldquo;rough and ready code&rdquo; &rarr; immediate value</text>
+            {/* Prototype */}
+            <rect x="50" y="190" width="290" height="50" rx="8" fill="var(--bg-code)" stroke="var(--border)" strokeWidth="1" />
+            <text x="195" y="212" textAnchor="middle" fill="var(--text-h)" fontSize="11" fontWeight="600" fontFamily="var(--font-display)">Rapid Prototype</text>
+            <text x="195" y="228" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">&ldquo;rough and ready code&rdquo; &rarr; immediate value</text>
 
-          {/* Arrows down */}
-          <line x1="115" y1="160" x2="115" y2="190" stroke="var(--text-accent)" strokeWidth="1" strokeDasharray="4 3" />
-          <line x1="275" y1="160" x2="275" y2="190" stroke="var(--border)" strokeWidth="1" strokeDasharray="4 3" />
+            {/* Arrows down */}
+            <line x1="115" y1="160" x2="115" y2="190" stroke="var(--text-accent)" strokeWidth="1" strokeDasharray="4 3" />
+            <line x1="275" y1="160" x2="275" y2="190" stroke="var(--border)" strokeWidth="1" strokeDasharray="4 3" />
 
-          {/* HQ / Product Side */}
-          <rect x="400" y="50" width="340" height="240" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
-          <text x="420" y="74" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="0.08em">PRODUCT HQ</text>
+            {/* HQ / Product Side */}
+            <rect x="400" y="50" width="340" height="240" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
+            <text x="420" y="74" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="0.08em">PRODUCT HQ</text>
 
-          {/* Feedback Loop */}
-          <rect x="430" y="100" width="130" height="60" rx="8" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
-          <text x="495" y="126" textAnchor="middle" fill="var(--text-h)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">Product Team</text>
-          <text x="495" y="144" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">patterns &rarr; product</text>
+            {/* Feedback Loop */}
+            <rect x="430" y="100" width="130" height="60" rx="8" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
+            <text x="495" y="126" textAnchor="middle" fill="var(--text-h)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">Product Team</text>
+            <text x="495" y="144" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">patterns &rarr; product</text>
 
-          {/* Platform */}
-          <rect x="590" y="100" width="130" height="60" rx="8" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
-          <text x="655" y="126" textAnchor="middle" fill="var(--text-h)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">Platform</text>
-          <text x="655" y="144" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">paved highway</text>
+            {/* Platform */}
+            <rect x="590" y="100" width="130" height="60" rx="8" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1" />
+            <text x="655" y="126" textAnchor="middle" fill="var(--text-h)" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">Platform</text>
+            <text x="655" y="144" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">paved highway</text>
 
-          {/* Arrow Product -> Platform */}
-          <line x1="560" y1="130" x2="590" y2="130" stroke="var(--border)" strokeWidth="1.5" markerEnd="url(#arrowFDE)" />
+            {/* Arrow Product -> Platform */}
+            <line x1="560" y1="130" x2="590" y2="130" stroke="var(--border)" strokeWidth="1.5" markerEnd="url(#arrowFDE)" />
 
-          {/* Gravel Road */}
-          <rect x="430" y="190" width="290" height="50" rx="8" fill="var(--bg-accent)" stroke="var(--text-accent)" strokeWidth="1" strokeDasharray="6 3" />
-          <text x="575" y="212" textAnchor="middle" fill="var(--text-accent)" fontSize="11" fontWeight="600" fontFamily="var(--font-display)">Gravel &rarr; Paved Highway</text>
-          <text x="575" y="228" textAnchor="middle" fill="var(--text-p)" fontSize="10" fontFamily="var(--font-mono)">custom solutions harden into product features</text>
+            {/* Gravel Road */}
+            <rect x="430" y="190" width="290" height="50" rx="8" fill="var(--bg-accent)" stroke="var(--text-accent)" strokeWidth="1" strokeDasharray="6 3" />
+            <text x="575" y="212" textAnchor="middle" fill="var(--text-accent)" fontSize="11" fontWeight="600" fontFamily="var(--font-display)">Gravel &rarr; Paved Highway</text>
+            <text x="575" y="228" textAnchor="middle" fill="var(--text-p)" fontSize="10" fontFamily="var(--font-mono)">custom solutions harden into product features</text>
 
-          {/* Cross arrows */}
-          <path d="M340 130 L400 130" stroke="var(--text-accent)" strokeWidth="1.5" strokeDasharray="4 3" markerEnd="url(#arrowFDE)" />
-          <text x="370" y="122" textAnchor="middle" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">feedback</text>
+            {/* Cross arrows */}
+            <path d="M340 130 L400 130" stroke="var(--text-accent)" strokeWidth="1.5" strokeDasharray="4 3" markerEnd="url(#arrowFDE)" />
+            <text x="370" y="122" textAnchor="middle" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)">feedback</text>
 
-          <line x1="495" y1="160" x2="495" y2="190" stroke="var(--text-accent)" strokeWidth="1" strokeDasharray="4 3" />
+            <line x1="495" y1="160" x2="495" y2="190" stroke="var(--text-accent)" strokeWidth="1" strokeDasharray="4 3" />
 
-          {/* Bottom label */}
-          <text x="380" y="310" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)" fontStyle="italic">&ldquo;Doing things that don&apos;t scale, at scale&rdquo;</text>
+            {/* Bottom label */}
+            <text x="380" y="310" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)" fontStyle="italic">&ldquo;Doing things that don&apos;t scale, at scale&rdquo;</text>
 
-          <defs>
-            <marker id="arrowFDE" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0 0 L8 4 L0 8" fill="none" stroke="var(--text-accent)" strokeWidth="1.5" />
-            </marker>
-          </defs>
-        </svg>
+            <defs>
+              <marker id="arrowFDE" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8" fill="none" stroke="var(--text-accent)" strokeWidth="1.5" />
+              </marker>
+            </defs>
+          </svg>
+        </Picture>
       </FadeIn>
 
       <FadeIn><Decision question="What makes FDE different from consulting or professional services?">
@@ -289,51 +292,53 @@ function TeamStructurePanel() {
       />
 
       <FadeIn>
-        <svg viewBox="0 0 760 280" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24, borderRadius: 'var(--radius-md)', background: 'var(--bg-code)', padding: 20 }}>
-          <text x="380" y="24" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">DOMAIN + ENGINEERING TEAM MODEL</text>
+        <Picture>
+          <svg viewBox="0 0 760 280" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24, borderRadius: 'var(--radius-md)', background: 'var(--bg-code)', padding: 20 }}>
+            <text x="380" y="24" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">DOMAIN + ENGINEERING TEAM MODEL</text>
 
-          {/* Echo Team */}
-          <rect x="30" y="50" width="330" height="200" rx="12" fill="var(--bg-card)" stroke="var(--text-accent)" strokeWidth="1.5" />
-          <text x="195" y="74" textAnchor="middle" fill="var(--text-accent)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Echo Team</text>
-          <text x="195" y="92" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">domain experts &bull; &ldquo;heretics&rdquo;</text>
+            {/* Echo Team */}
+            <rect x="30" y="50" width="330" height="200" rx="12" fill="var(--bg-card)" stroke="var(--text-accent)" strokeWidth="1.5" />
+            <text x="195" y="74" textAnchor="middle" fill="var(--text-accent)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Echo Team</text>
+            <text x="195" y="92" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">domain experts &bull; &ldquo;heretics&rdquo;</text>
 
-          <text x="50" y="120" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Deep domain knowledge from client&rsquo;s field</text>
-          <text x="50" y="140" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Former practitioners (military, healthcare, finance)</text>
-          <text x="50" y="160" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Account management + product discovery</text>
-          <text x="50" y="180" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Communicate with users to find core problems</text>
-          <text x="50" y="200" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Rebels who know what&rsquo;s broken in the status quo</text>
+            <text x="50" y="120" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Deep domain knowledge from client&rsquo;s field</text>
+            <text x="50" y="140" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Former practitioners (military, healthcare, finance)</text>
+            <text x="50" y="160" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Account management + product discovery</text>
+            <text x="50" y="180" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Communicate with users to find core problems</text>
+            <text x="50" y="200" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Rebels who know what&rsquo;s broken in the status quo</text>
 
-          <rect x="50" y="218" width="290" height="22" rx="4" fill="var(--bg-accent)" />
-          <text x="195" y="233" textAnchor="middle" fill="var(--text-accent)" fontSize="10" fontWeight="600" fontFamily="var(--font-mono)">IDENTIFIES WHERE VALUE LIVES</text>
+            <rect x="50" y="218" width="290" height="22" rx="4" fill="var(--bg-accent)" />
+            <text x="195" y="233" textAnchor="middle" fill="var(--text-accent)" fontSize="10" fontWeight="600" fontFamily="var(--font-mono)">IDENTIFIES WHERE VALUE LIVES</text>
 
-          {/* Engineering Team */}
-          <rect x="400" y="50" width="330" height="200" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1.5" />
-          <text x="565" y="74" textAnchor="middle" fill="var(--text-h)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Engineering Team</text>
-          <text x="565" y="92" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">rapid prototypers &bull; &ldquo;pain eaters&rdquo;</text>
+            {/* Engineering Team */}
+            <rect x="400" y="50" width="330" height="200" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1.5" />
+            <text x="565" y="74" textAnchor="middle" fill="var(--text-h)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Engineering Team</text>
+            <text x="565" y="92" textAnchor="middle" fill="var(--text-muted)" fontSize="10" fontFamily="var(--font-mono)">rapid prototypers &bull; &ldquo;pain eaters&rdquo;</text>
 
-          <text x="420" y="120" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Highly efficient software engineers</text>
-          <text x="420" y="140" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; &ldquo;Doers&rdquo; not &ldquo;artisans&rdquo;: speed over perfection</text>
-          <text x="420" y="160" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Turn Echo needs into functional solutions</text>
-          <text x="420" y="180" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Deliver under imperfect conditions</text>
-          <text x="420" y="200" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Accustomed to &ldquo;eating a lot of pain&rdquo;</text>
+            <text x="420" y="120" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Highly efficient software engineers</text>
+            <text x="420" y="140" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; &ldquo;Doers&rdquo; not &ldquo;artisans&rdquo;: speed over perfection</text>
+            <text x="420" y="160" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Turn Echo needs into functional solutions</text>
+            <text x="420" y="180" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Deliver under imperfect conditions</text>
+            <text x="420" y="200" fill="var(--text-p)" fontSize="11" fontFamily="var(--font-body)">&#8227; Accustomed to &ldquo;eating a lot of pain&rdquo;</text>
 
-          <rect x="420" y="218" width="290" height="22" rx="4" fill="var(--bg-code)" />
-          <text x="565" y="233" textAnchor="middle" fill="var(--text-h)" fontSize="10" fontWeight="600" fontFamily="var(--font-mono)">BUILDS IT FAST, SHIPS IT NOW</text>
+            <rect x="420" y="218" width="290" height="22" rx="4" fill="var(--bg-code)" />
+            <text x="565" y="233" textAnchor="middle" fill="var(--text-h)" fontSize="10" fontWeight="600" fontFamily="var(--font-mono)">BUILDS IT FAST, SHIPS IT NOW</text>
 
-          {/* Connecting arrow */}
-          <line x1="360" y1="150" x2="400" y2="150" stroke="var(--text-accent)" strokeWidth="1.5" markerEnd="url(#arrowED)" />
-          <line x1="400" y1="150" x2="360" y2="150" stroke="var(--border)" strokeWidth="1.5" markerEnd="url(#arrowEDr)" />
-          <text x="380" y="142" textAnchor="middle" fill="var(--text-muted)" fontSize="8" fontFamily="var(--font-mono)">collab</text>
+            {/* Connecting arrow */}
+            <line x1="360" y1="150" x2="400" y2="150" stroke="var(--text-accent)" strokeWidth="1.5" markerEnd="url(#arrowED)" />
+            <line x1="400" y1="150" x2="360" y2="150" stroke="var(--border)" strokeWidth="1.5" markerEnd="url(#arrowEDr)" />
+            <text x="380" y="142" textAnchor="middle" fill="var(--text-muted)" fontSize="8" fontFamily="var(--font-mono)">collab</text>
 
-          <defs>
-            <marker id="arrowED" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0 0 L8 4 L0 8" fill="none" stroke="var(--text-accent)" strokeWidth="1.5" />
-            </marker>
-            <marker id="arrowEDr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0 0 L8 4 L0 8" fill="none" stroke="var(--border)" strokeWidth="1.5" />
-            </marker>
-          </defs>
-        </svg>
+            <defs>
+              <marker id="arrowED" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8" fill="none" stroke="var(--text-accent)" strokeWidth="1.5" />
+              </marker>
+              <marker id="arrowEDr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8" fill="none" stroke="var(--border)" strokeWidth="1.5" />
+              </marker>
+            </defs>
+          </svg>
+        </Picture>
       </FadeIn>
 
       <FadeIn><Decision question="How do the domain and engineering teams collaborate?">
@@ -377,41 +382,43 @@ function FDEVsSaaSPanel() {
       />
 
       <FadeIn>
-        <svg viewBox="0 0 760 250" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24, borderRadius: 'var(--radius-md)', background: 'var(--bg-code)', padding: 20 }}>
-          <text x="380" y="24" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">FDE vs SaaS: WHEN TO USE WHICH</text>
+        <Picture>
+          <svg viewBox="0 0 760 250" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', marginBottom: 24, borderRadius: 'var(--radius-md)', background: 'var(--bg-code)', padding: 20 }}>
+            <text x="380" y="24" textAnchor="middle" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">FDE vs SaaS: WHEN TO USE WHICH</text>
 
-          {/* FDE Column */}
-          <rect x="30" y="45" width="330" height="180" rx="12" fill="var(--bg-card)" stroke="var(--text-accent)" strokeWidth="1.5" />
-          <text x="195" y="68" textAnchor="middle" fill="var(--text-accent)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Forward Deployed</text>
+            {/* FDE Column */}
+            <rect x="30" y="45" width="330" height="180" rx="12" fill="var(--bg-card)" stroke="var(--text-accent)" strokeWidth="1.5" />
+            <text x="195" y="68" textAnchor="middle" fill="var(--text-accent)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Forward Deployed</text>
 
-          <text x="50" y="96" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">APPROACH</text>
-          <text x="50" y="112" fill="var(--text-p)" fontSize="11">Services-first, deeply customized per client</text>
+            <text x="50" y="96" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">APPROACH</text>
+            <text x="50" y="112" fill="var(--text-p)" fontSize="11">Services-first, deeply customized per client</text>
 
-          <text x="50" y="134" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">SALES</text>
-          <text x="50" y="150" fill="var(--text-p)" fontSize="11">Top-down to executives, demo-driven</text>
+            <text x="50" y="134" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">SALES</text>
+            <text x="50" y="150" fill="var(--text-p)" fontSize="11">Top-down to executives, demo-driven</text>
 
-          <text x="50" y="172" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">BEST FOR</text>
-          <text x="50" y="188" fill="var(--text-p)" fontSize="11">Complex AI, defense, healthcare, new markets</text>
+            <text x="50" y="172" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">BEST FOR</text>
+            <text x="50" y="188" fill="var(--text-p)" fontSize="11">Complex AI, defense, healthcare, new markets</text>
 
-          <text x="50" y="210" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">MOAT</text>
-          <text x="195" y="210" fill="var(--text-accent)" fontSize="11" fontWeight="600" textAnchor="middle">Deep customer lock-in + domain data</text>
+            <text x="50" y="210" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">MOAT</text>
+            <text x="195" y="210" fill="var(--text-accent)" fontSize="11" fontWeight="600" textAnchor="middle">Deep customer lock-in + domain data</text>
 
-          {/* SaaS Column */}
-          <rect x="400" y="45" width="330" height="180" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1.5" />
-          <text x="565" y="68" textAnchor="middle" fill="var(--text-h)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Traditional SaaS</text>
+            {/* SaaS Column */}
+            <rect x="400" y="45" width="330" height="180" rx="12" fill="var(--bg-card)" stroke="var(--border)" strokeWidth="1.5" />
+            <text x="565" y="68" textAnchor="middle" fill="var(--text-h)" fontSize="13" fontWeight="600" fontFamily="var(--font-display)">Traditional SaaS</text>
 
-          <text x="420" y="96" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">APPROACH</text>
-          <text x="420" y="112" fill="var(--text-p)" fontSize="11">Product-first, standardized solution</text>
+            <text x="420" y="96" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">APPROACH</text>
+            <text x="420" y="112" fill="var(--text-p)" fontSize="11">Product-first, standardized solution</text>
 
-          <text x="420" y="134" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">SALES</text>
-          <text x="420" y="150" fill="var(--text-p)" fontSize="11">Product-led growth, self-service onboarding</text>
+            <text x="420" y="134" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">SALES</text>
+            <text x="420" y="150" fill="var(--text-p)" fontSize="11">Product-led growth, self-service onboarding</text>
 
-          <text x="420" y="172" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">BEST FOR</text>
-          <text x="420" y="188" fill="var(--text-p)" fontSize="11">Known problems, horizontal tools, SMB/mid-market</text>
+            <text x="420" y="172" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">BEST FOR</text>
+            <text x="420" y="188" fill="var(--text-p)" fontSize="11">Known problems, horizontal tools, SMB/mid-market</text>
 
-          <text x="420" y="210" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">MOAT</text>
-          <text x="565" y="210" fill="var(--text-h)" fontSize="11" fontWeight="600" textAnchor="middle">Network effects + switching costs</text>
-        </svg>
+            <text x="420" y="210" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.06em">MOAT</text>
+            <text x="565" y="210" fill="var(--text-h)" fontSize="11" fontWeight="600" textAnchor="middle">Network effects + switching costs</text>
+          </svg>
+        </Picture>
       </FadeIn>
 
       <FadeIn><Decision question="Services-first or product-first for an AI startup?">

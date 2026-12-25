@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import agentMemorySvg from '../../../docs/diagrams/agent_memory_v1/agent-memory.svg?raw';
 import { CLAUDE, CHECKED, SMALL_MODELS, usd } from '../../data/facts';
 
@@ -186,7 +187,7 @@ function MemoryArchDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <defs>
           <marker id="mah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -283,7 +284,7 @@ function MemoryArchDiagram() {
         <text x="30" y="394" fontSize="8" fontWeight="700" fill="var(--text-accent)" fontFamily={fm}>KEY</text>
         <text x="60" y="394" fontSize="8" fill="var(--text-p)" fontFamily={f}>Working = per-request · Short-term = per-session · Long-term = persistent across sessions · All feed into context window</text>
       </svg>
-    </div>
+    </Picture>
   );
 }
 

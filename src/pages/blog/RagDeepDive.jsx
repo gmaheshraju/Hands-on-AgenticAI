@@ -6,6 +6,7 @@ import CodeBlock from '../../components/CodeBlock';
 import FadeIn from '../../components/FadeIn';
 import PostMeta from '../../components/PostMeta';
 import Diagram, { ConceptNote } from '../../components/Diagram';
+import Picture from '../../components/Picture';
 import ragPipelineSvg from '../../../docs/diagrams/rag_pipeline_v1/rag-pipeline.svg?raw';
 
 const CHUNKER_CODE = `function recursiveSplit(text, { maxTokens = 512, overlap = 100 } = {}) {
@@ -210,7 +211,7 @@ function ChunkComparisonDiagram() {
   const fm = 'var(--font-mono)';
 
   return (
-    <div style={{ overflowX: 'auto', margin: '20px 0' }}>
+    <Picture>
       <svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', display: 'block' }}>
         <text x="360" y="22" textAnchor="middle" fontSize="14" fontWeight="400" fill="var(--text-h)" fontFamily="var(--font-display)">Chunking Strategies Compared</text>
 
@@ -267,7 +268,7 @@ function ChunkComparisonDiagram() {
         <text x="506" y="255" fontSize="8" fontWeight="600" fill="var(--text-danger)" fontFamily={f}>− 2-3x slower to ingest</text>
         <text x="506" y="270" fontSize="8" fontWeight="600" fill="var(--text-danger)" fontFamily={f}>− Highly variable sizes</text>
       </svg>
-    </div>
+    </Picture>
   );
 }
 
