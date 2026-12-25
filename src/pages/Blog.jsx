@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom';
-import FadeIn from '../components/FadeIn';
-import HeroDiagram from '../components/HeroDiagram';
-import AgentOrbit from '../components/orbit/AgentOrbit';
-import { metaText } from '../components/PostMeta';
+import HeroMachine from '../components/machine/HeroMachine';
+import META from '../data/postMeta.json';
 import { ROUTES } from '../seo/routes';
 import { TOTALS } from '../data/diagrams';
 import { AUTHOR_NAME, PROJECTS_REPO } from '../data/contact';
-import { posts } from '../data/posts';
+import { posts, STAGES } from '../data/posts';
 import { ReadMark } from '../components/ReadingMemory';
 
 const track = (name) => window.clarity?.('event', name);
@@ -18,18 +16,8 @@ const descriptionFor = (slug) => ROUTES.find((r) => r.path === `/blog/${slug}`)?
 export default function Blog() {
   return (
     <div>
-      <section className="hero-split" style={styles.hero}>
+      <section className="hero-split hero-split--machine" style={styles.hero}>
         <div className="hero-split__text">
-          <Link
-            to="/work-with-me"
-            className="hero-pill rise"
-            style={{ '--i': 0 }}
-            onClick={() => track('home_pill_workwithme_click')}
-          >
-            <span className="hero-pill__dot" aria-hidden="true" />
-            Consulting on production agent systems
-            <span className="btn__arrow" aria-hidden="true">&rarr;</span>
-          </Link>
           <h1 className="rise" style={{ ...styles.h1, '--i': 1 }}>
             Agentic AI<br />
             <em className="swash" style={styles.h1em}>
@@ -40,7 +28,7 @@ export default function Blog() {
             </em>
           </h1>
           <p className="rise" style={{ ...styles.tagline, '--i': 2 }}>
-            Production architecture patterns for AI agents, RAG pipelines, and LLM systems, with real-world architecture diagrams and decision frameworks.
+            Learn how AI agents work by seeing how they break. Then read the guides, and the code, for building ones that hold up in production.
           </p>
           <p className="hero-by rise" style={{ '--i': 3 }}>
             <span className="nav__monogram" aria-hidden="true">M</span>
@@ -78,57 +66,37 @@ export default function Blog() {
           </div>
         </div>
         <div className="hero-split__art rise" style={{ '--i': 2 }}>
-          <AgentOrbit />
+          <HeroMachine />
         </div>
       </section>
 
-      <HeroDiagram />
-
-      <section style={styles.postsSection}>
-        <h2 id="posts" style={{ ...styles.sectionTitle, scrollMarginTop: 88 }}>Posts</h2>
-        <div className="post-grid">
-          {posts.map((p, i) => (
-            <FadeIn key={p.slug} delay={(i % 4) * 40} className="post-grid__cell">
-              <PostCard {...p} />
-            </FadeIn>
+      <section className="path" aria-labelledby="posts">
+        <h2 id="posts" className="path__title">The playbook, in four stages</h2>
+        <div className="path__grid">
+          {STAGES.map((s) => (
+            <section key={s.name} className="path__stage">
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <ul>
+                {s.posts.map((p) => (
+                  <li key={p.slug}>
+                    <Link to={`/blog/${p.slug}`} className="path__post">
+                      <span className="path__name">
+                        {p.title}
+                        {p.start && <span className="post-card__start">Start here</span>}
+                        <ReadMark path={`/blog/${p.slug}`} />
+                      </span>
+                      <span className="path__min">{META[p.slug]?.minutes} min</span>
+                      <span className="path__desc">{descriptionFor(p.slug)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </section>
     </div>
-  );
-}
-
-function PostCard({ slug, number, title, tags, ready, start }) {
-  const Wrapper = ready ? Link : 'div';
-  const wrapperProps = ready ? { to: `/blog/${slug}` } : {};
-
-  return (
-    <Wrapper {...wrapperProps} className="post-card" style={{ ...styles.card, opacity: ready ? 1 : 0.5 }}>
-      <div style={styles.accent} />
-      <div style={styles.content}>
-        <div style={styles.header}>
-          <span style={styles.numberRow}>
-            <span style={styles.number}>{number}</span>
-            {start && <span className="post-card__start">Start here</span>}
-            <ReadMark path={`/blog/${slug}`} />
-          </span>
-          <h3 style={styles.title}>{title}</h3>
-          {!ready && <span style={styles.soon}>Coming</span>}
-        </div>
-        {metaText(slug) && <p className="post-card__meta">{metaText(slug)}</p>}
-        <p style={styles.subtitle}>{descriptionFor(slug)}</p>
-        <div style={styles.meta}>
-          {tags && (
-            <div style={styles.tags}>
-              {tags.map(t => (
-                <span key={t} className="post-card__tag">{t}</span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      {ready && <span className="post-card__arrow" style={styles.arrow}>&rarr;</span>}
-    </Wrapper>
   );
 }
 
@@ -139,15 +107,6 @@ const styles = {
     borderBottomWidth: 1,
     borderBottomStyle: 'solid',
     borderBottomColor: 'var(--border)',
-  },
-  eyebrow: {
-    fontSize: 11,
-    fontWeight: 500,
-    color: 'var(--text-accent)',
-    letterSpacing: '0.08em',
-    marginBottom: 12,
-    textTransform: 'uppercase',
-    fontFamily: 'var(--font-mono)',
   },
   h1: {
     fontSize: 'clamp(40px, 4.6vw, 64px)',
@@ -168,98 +127,5 @@ const styles = {
     lineHeight: 1.65,
     marginBottom: 18,
     maxWidth: '62ch',
-  },
-  postsSection: {
-    marginBottom: '3.5rem',
-  },
-  sectionTitle: {
-    fontSize: 11,
-    fontWeight: 700,
-    color: 'var(--text-muted)',
-    letterSpacing: '0.1em',
-    textTransform: 'uppercase',
-    marginBottom: 16,
-    fontFamily: 'var(--font-mono)',
-  },
-  card: {
-    display: 'flex',
-    alignItems: 'stretch',
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-md)',
-    textDecoration: 'none',
-    transition: 'all var(--dur) var(--ease)',
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  accent: {
-    width: 3,
-    flexShrink: 0,
-    background: 'var(--bg-accent-strong)',
-    borderRadius: '10px 0 0 10px',
-  },
-  content: {
-    flex: 1,
-    padding: '22px 44px 20px 22px',
-    minWidth: 0,
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  header: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 6,
-    marginBottom: 10,
-  },
-  numberRow: { display: 'flex', alignItems: 'center', gap: 10 },
-  number: {
-    fontSize: 11,
-    fontWeight: 500,
-    color: 'var(--text-accent)',
-    fontFamily: 'var(--font-mono)',
-    letterSpacing: '0.02em',
-    flexShrink: 0,
-  },
-  title: {
-    fontSize: 23,
-    fontWeight: 400,
-    color: 'var(--text-h)',
-    lineHeight: 1.3,
-    fontFamily: 'var(--font-display)',
-    letterSpacing: '-0.01em',
-  },
-  soon: {
-    fontSize: 10,
-    color: 'var(--text-muted)',
-    fontWeight: 500,
-    textTransform: 'uppercase',
-    letterSpacing: '0.06em',
-    flexShrink: 0,
-  },
-  subtitle: {
-    fontSize: 14.5,
-    color: 'var(--text-p)',
-    lineHeight: 1.6,
-    marginBottom: 16,
-  },
-  meta: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 'auto',
-  },
-  tags: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: 5,
-  },
-  arrow: {
-    position: 'absolute',
-    top: 20,
-    right: 18,
-    fontSize: 16,
-    color: 'var(--text-muted)',
-    transition: 'transform var(--dur) var(--ease)',
-    flexShrink: 0,
   },
 };

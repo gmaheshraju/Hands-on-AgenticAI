@@ -6,6 +6,7 @@ import PostPager from './PostPager';
 import { ContinueCard, useReadingTracker } from './ReadingMemory';
 import SearchPalette, { useJumpToSection } from './SearchPalette';
 import PostToc from './PostToc';
+import SeeItBreak from './SeeItBreak';
 import { AUTHOR_NAME, EMAIL, GITHUB, LINKEDIN, PROJECTS_REPO } from '../data/contact';
 import { ROUTES } from '../seo/routes';
 
@@ -104,6 +105,7 @@ export default function Layout({ children }) {
       <Nav />
       <main id="main" className={`layout-main${isReading ? ' layout-main--post' : ''}${isWide ? ' layout-main--wide' : ''}`}>
         {children}
+        {isReading && <SeeItBreak />}
         {isReading && <PostPager />}
         {isReading && <PostFooterCTA />}
       </main>

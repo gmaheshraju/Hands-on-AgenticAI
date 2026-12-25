@@ -2,18 +2,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GROUPS, PARTS, PART } from './parts';
 import { GROUP_COLOR, KIND_COLOR } from './palette';
+import { reducedMotion, useMachineScene } from './useMachineScene';
 import { KINDS, WINDOWS, dollars, firstDifference, k, simulate, verdict } from './model';
 
-const STEP_MS = 2600;
+const STEP_MS = 2300;
 const FAST_MS = 240;
 const STATION = { context: 'Context', model: 'Model', ...Object.fromEntries(PARTS.map((p) => [p.id, p.name])) };
+const FIRST = ['gate', 'checkpoint', 'stop'];
 const IDEAS = [
   { name: 'The runaway bill', pulled: ['stop', 'cache'] },
   { name: 'The open door', pulled: ['gate', 'approval', 'memgate'] },
   { name: 'Flying blind', pulled: ['evals', 'refuter', 'trace'] },
 ];
 
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const track = (name) => window.clarity?.('event', name);
 
 export default function AgentMachine() {
@@ -24,7 +25,7 @@ export default function AgentMachine() {
   const [speed, setSpeed] = useState(1);
   const [secret, setSecret] = useState(null); // the hidden fault, in "find the fault" mode
   const [guess, setGuess] = useState(null);
-  const [live, setLive] = useState(false);
+  const [pulledOnce, setPulledOnce] = useState(false); // the extra controls wait for this
 
   const missing = useMemo(() => (secret ? [secret] : pulled), [secret, pulled]);
   const run = useMemo(() => simulate({ pulled: missing, windowK }), [missing, windowK]);
@@ -39,53 +40,22 @@ export default function AgentMachine() {
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
   const labelRefs = useRef({});
-  const sceneRef = useRef(null);
-  const pickRef = useRef(null);
   const traceRef = useRef(null);
-  const latest = useRef({});
+  const partsRef = useRef(null);
   // What a pulled part does to the scene. A hidden fault must look fitted until it is found.
   const shown = secret ? (solved ? [secret] : []) : pulled;
-  latest.current = { ev, windowK, shown };
 
-  // ── Start the 3D scene once the page has finished its own work.
-  useEffect(() => {
-    let cancelled = false;
-    const start = () => {
-      import('./scene').then(({ createMachine }) => {
-        if (cancelled || !canvasRef.current) return;
-        performance.mark?.('machine-start');
-        const s = createMachine({
-          canvas: canvasRef.current,
-          container: stageRef.current,
-          labels: labelRefs.current,
-          onPick: (id) => pickRef.current(id),
-        });
-        sceneRef.current = s;
-        s.setPulled(latest.current.shown, false);
-        s.show(latest.current.ev, { animate: false, windowK: latest.current.windowK });
-        performance.measure?.('machine-build', 'machine-start');
-        if (import.meta.env.DEV) window.__machine = s;
-        setLive(true);
-      }).catch(() => { /* no WebGL, or offline: the picture, readouts and trace still work */ });
-    };
-    const idle = 'requestIdleCallback' in window
-      ? window.requestIdleCallback(start, { timeout: 1000 })
-      : window.setTimeout(start, 200);
-    return () => {
-      cancelled = true;
-      if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
-      sceneRef.current?.dispose();
-      sceneRef.current = null;
-    };
-  }, []);
+  const pickRef = useRef(null);
+  const { sceneRef, live } = useMachineScene({
+    stageRef, canvasRef, labelRefs, state: { ev, windowK, shown }, onPick: (id) => pickRef.current(id),
+  });
 
   // A shared link opens the same broken machine.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const ids = (q.get('pull') || '').split(',').filter((id) => PART[id]);
     const w = Number(q.get('window'));
-    if (ids.length) setPulled(ids);
+    if (ids.length) { setPulled(ids); setPulledOnce(true); }
     if (WINDOWS.includes(w)) setWindowK(w);
   }, []);
 
@@ -109,9 +79,9 @@ export default function AgentMachine() {
   const shownKey = shown.join();
   useEffect(() => {
     sceneRef.current?.setPulled(shownKey ? shownKey.split(',') : [], !reducedMotion());
-  }, [shownKey]);
+  }, [shownKey, sceneRef]);
   useEffect(() => {
-    sceneRef.current?.show(ev, { ms: duration * 0.92, animate: !reducedMotion(), windowK });
+    sceneRef.current?.show(ev, { ms: playing ? duration * 0.92 : 800, animate: !reducedMotion(), windowK });
   }, [ev, windowK]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Keep the newest trace row in view inside its own box, without moving the page.
@@ -119,6 +89,15 @@ export default function AgentMachine() {
     const box = traceRef.current;
     if (box) box.scrollTop = box.scrollHeight;
   }, [i]);
+
+  // On phones the parts are one swipeable row: keep the part just pulled in view.
+  useEffect(() => {
+    const row = partsRef.current;
+    const chip = [...row.querySelectorAll('.am__part.is-out')].at(-1);
+    if (chip && row.scrollWidth > row.clientWidth) {
+      row.scrollTo({ left: chip.offsetLeft - row.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
+  }, [pulled]);
 
   const showStage = () => {
     const el = stageRef.current;
@@ -135,6 +114,7 @@ export default function AgentMachine() {
     setPulled(ids);
     setWindowK(w);
     remember(ids, w);
+    if (ids.length) setPulledOnce(true);
     if (!ids.length) { setI(0); setPlaying(false); return; }
     const next = simulate({ pulled: ids, windowK: w });
     const at = firstDifference(next, simulate({ windowK: w }));
@@ -157,6 +137,7 @@ export default function AgentMachine() {
 
   const hide = () => {
     const pool = PARTS.filter((p) => p.id !== 'trace' && p.id !== secret);
+    setPulledOnce(true);
     setSecret(pool[Math.floor(Math.random() * pool.length)].id);
     setGuess(null);
     setPulled([]);
@@ -168,6 +149,7 @@ export default function AgentMachine() {
     showStage();
   };
 
+  const fresh = !pulledOnce && i === 0 && !playing;
   const go = (n) => { setPlaying(false); setI(Math.max(0, Math.min(last, n))); };
   const onKeyDown = (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
@@ -176,7 +158,7 @@ export default function AgentMachine() {
 
   return (
     <section className="am" aria-label="The agent machine">
-      <div className="am__parts">
+      <div className="am__parts" ref={partsRef}>
         <div className="am__parts-head">
           <h2 className="am__h">{secret ? 'Which part is missing?' : 'Pull a part out'}</h2>
           {!secret && pulled.length > 0 && (
@@ -225,7 +207,7 @@ export default function AgentMachine() {
               <span
                 key={id}
                 ref={(el) => { labelRefs.current[id] = el; }}
-                className={`am__label${ev.at === id ? ' is-on' : ''}${shown.includes(id) ? ' is-out' : ''}`}
+                className={`am__label${fresh ? ' is-shown' : ''}${ev.at === id ? ' is-on' : ''}${shown.includes(id) ? ' is-out' : ''}`}
               >
                 {STATION[id]}
               </span>
@@ -258,11 +240,20 @@ export default function AgentMachine() {
       </div>
 
       <div className="am__side">
+        {fresh ? (
+          <div className="am__now">
+            <p className="am__where">The job</p>
+            <h3 className="am__title">“Order 4417. The kettle came cracked. Please refund it.”</h3>
+            <p className="am__detail">Run it once with every part fitted, about a minute. Or go straight to breaking it:</p>
+            <FirstPulls onPull={press} />
+          </div>
+        ) : (
         <div className={`am__now am__now--${ev.tone}`} aria-live={playing ? 'off' : 'polite'}>
           <p className="am__where">{STATION[ev.at]}</p>
           <h3 className="am__title">{ev.title}</h3>
           <p className="am__detail">{ev.detail}</p>
         </div>
+        )}
 
         {finished && !secret && (
           <div className={`am__verdict am__verdict--${result.tone}`} role="status">
@@ -270,6 +261,7 @@ export default function AgentMachine() {
             <p className="am__title">{result.title}</p>
             {traced && run.faults.length > 1 && <ul>{run.faults.map((f) => <li key={f.text}>{f.text}</li>)}</ul>}
             <p className="am__detail">{result.text}</p>
+            {!pulledOnce && <FirstPulls onPull={press} />}
           </div>
         )}
 
@@ -304,7 +296,7 @@ export default function AgentMachine() {
           </div>
         )}
 
-        {!secret && pulled.length === 0 && (
+        {!secret && pulledOnce && (pulled.length === 0 || finished) && (
           <div className="am__why">
             <p className="am__where">Try</p>
             <button type="button" className="am__idea" onClick={hide}><strong>Find the fault</strong><span>We hide one, you read the trace</span></button>
@@ -316,7 +308,7 @@ export default function AgentMachine() {
           </div>
         )}
 
-        <fieldset className="am__window" disabled={Boolean(secret)}>
+        {pulledOnce && !secret && <fieldset className="am__window">
           <legend>Context window</legend>
           {WINDOWS.map((w) => (
             <label key={w}>
@@ -324,7 +316,7 @@ export default function AgentMachine() {
               <span>{w}K</span>
             </label>
           ))}
-        </fieldset>
+        </fieldset>}
       </div>
 
       <div className="am__trace">
@@ -349,6 +341,14 @@ export default function AgentMachine() {
         </div>
       </div>
     </section>
+  );
+}
+
+function FirstPulls({ onPull }) {
+  return (
+    <div className="hm__parts am__first">
+      {FIRST.map((id) => <button key={id} type="button" className="hm__part" onClick={() => onPull(id)}>Pull out {PART[id].name.toLowerCase()}</button>)}
+    </div>
   );
 }
 

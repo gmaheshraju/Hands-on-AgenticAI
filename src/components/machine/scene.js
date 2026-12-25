@@ -53,7 +53,7 @@ function nearest(x, z) {
 const SPOT = {
   context: { x: TANK.x, z: TANK.z, top: 3.3 },
   model: { x: -0.6, z: -2.4, top: 2.9 },
-  evals: { x: -8.2, z: 1.2, w: 2.2, d: 2.6, top: 1.1 },
+  evals: { x: -8.2, z: 1.2, w: 2.2, d: 2.6, top: 1.9 },
   skills: { x: 2.7, z: -5.1, w: 2.6, d: 1.5, top: 2.3 },
   cache: { x: -6.1, z: 0.5, w: 1.1, d: 1.5, top: 1.7 },
   compaction: { x: TANK.x, z: TANK.z, w: 3.3, d: 3.3, top: 4.75 },
@@ -71,7 +71,7 @@ const SPOT = {
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const clamp = (x) => Math.min(1, Math.max(0, x));
 
-export function createMachine({ canvas, container, labels, onPick }) {
+export function createMachine({ canvas, container, labels, onPick, canFollow = true }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = SRGBColorSpace;
@@ -236,7 +236,7 @@ export function createMachine({ canvas, container, labels, onPick }) {
   const floorMat = keep(new MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.07, depthWrite: false }));
   const floorShadow = new Mesh(keep(new PlaneGeometry(19.8, 13)), floorMat);
   floorShadow.rotation.x = -Math.PI / 2;
-  floorShadow.position.set(0.7, -0.72, 0.8);
+  floorShadow.position.set(0.3, -0.6, 0.4);
   scene.add(floorShadow);
 
   const ribbon = (width) => {
@@ -591,7 +591,7 @@ export function createMachine({ canvas, container, labels, onPick }) {
     // Size the view to the table's projected bounds, so it fills any aspect ratio.
     const ca = Math.cos(YAW), sa = Math.sin(YAW);
     const halfW = 9.7 * ca + 6.3 * sa + 0.4;
-    const halfH = (9.7 * sa + 6.3 * ca) * Math.sin(PITCH) + 1.35;
+    const halfH = (9.7 * sa + 6.3 * ca) * Math.sin(PITCH) + 1.75;
     const s = Math.max(halfW / (W / 2), halfH / (H / 2)) / zoom;
     camera.left = -(W / 2) * s; camera.right = (W / 2) * s;
     camera.top = (H / 2) * s; camera.bottom = -(H / 2) * s;
@@ -665,7 +665,7 @@ export function createMachine({ canvas, container, labels, onPick }) {
     noteGood.position.y = 1.4 - v.goodIn * 0.85;
     noteBad.position.set(0.32 + v.badOff * 1.3, 1.4 - v.badIn * 0.85 - v.badOff * 1.36, v.badOff * 0.9);
     noteBad.rotation.x = -v.badOff * 1.5;
-    noteGood.visible = noteBad.visible = v.goodIn > 0 || v.badOff > 0 || current?.e.at === 'memgate';
+    noteGood.visible = noteBad.visible = want.goodIn > 0 || current?.e.at === 'memgate';
     for (const t of tools) { t.y = toward(t.y, t.want || 0, 9); t.t.position.y = 0.4 + t.y * 0.35; t.t.scale.setScalar(1 + t.y * 0.18); }
 
     goalCard.visible = v.fell > 0.01;
@@ -718,7 +718,7 @@ export function createMachine({ canvas, container, labels, onPick }) {
     const w = Math.round(container.clientWidth), h = Math.round(container.clientHeight);
     if (!w || !h || (w === W && h === H)) return;
     W = w; H = h;
-    follow = w < 560;
+    follow = canFollow && w < 560;
     zoom = follow ? 1.75 : 1;
     renderer.setSize(w, h, false);
     creaseMat.resolution.set(w, h);

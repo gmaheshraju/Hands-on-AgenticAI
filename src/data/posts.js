@@ -115,3 +115,11 @@ export const posts = [
     ready: true,
   },
 ];
+
+// The same posts as a path: what you need, in the order you need it. Used by the index.
+export const STAGES = [
+  { name: 'Build an agent', text: 'The loop, the tools, and when one agent is not enough.', slugs: ['ai-agent-system-design', 'agent-harness-loop-engineering', 'tool-use-function-calling', 'multi-agent-systems'] },
+  { name: 'Give it knowledge', text: 'What it reads, what it remembers, and what it forgets.', slugs: ['context-engineering', 'agent-memory-architecture', 'rag-pipeline-deep-dive', 'fine-tuning-vs-rag'] },
+  { name: 'Make it trustworthy', text: 'How you know it is right, and what stops it when it is wrong.', slugs: ['evaluation-engineering', 'ai-guardrails', 'responsible-ai', 'ai-ux-patterns'] },
+  { name: 'Run it for real', text: 'Traffic, cost, customers, and doing it with a small team.', slugs: ['llm-ops', 'cost-latency-engineering', 'forward-deployed-engineering', 'solo-developer-advantage'] },
+].map((s) => ({ ...s, posts: s.slugs.map((slug) => posts.find((p) => p.slug === slug)) }));

@@ -1,6 +1,10 @@
 /* /visual-learning: the agent machine and its reference section. */
 
-.vl__head { margin-bottom: 1.5rem; }
+.vl__head { margin-bottom: 1.25rem; }
+@media (min-width: 1080px) {
+  .vl__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 2.5rem; align-items: center; }
+  .vl .vl__head h1 { margin: 0; font-size: 2.75rem; }
+}
 .vl__head h1 {
   font: 400 clamp(2.25rem, 4.6vw, 3.5rem)/1.04 var(--font-display);
   letter-spacing: -0.015em;
@@ -19,10 +23,11 @@
 
 @media (min-width: 1080px) {
   .am { grid-template-columns: 218px minmax(0, 1fr) 292px; gap: 1.25rem 1.75rem; }
+  .am { grid-template-rows: auto 1fr; }
   .am__parts { grid-column: 1; grid-row: 1 / span 2; }
   .am__main { grid-column: 2; grid-row: 1; }
-  .am__side { grid-column: 3; grid-row: 1; }
-  .am__trace { grid-column: 2 / span 2; grid-row: 2; }
+  .am__side { grid-column: 3; grid-row: 1 / span 2; }
+  .am__trace { grid-column: 2; grid-row: 2; }
 }
 @media (min-width: 700px) and (max-width: 1079px) {
   .am { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -67,19 +72,43 @@
 .am__part-note { font-size: 12.5px; }
 .am__part.is-wrong { border-color: var(--border-strong); color: var(--text-muted); }
 .am__part.is-right { border-color: var(--text-success); color: var(--text-success); }
+/* Phones: the parts are one swipeable row right under the machine. */
 @media (max-width: 699px) {
-  .am__group > .am__part { display: flex; }
-  .am__group { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  .am__group-name { grid-column: 1 / -1; }
-  .am__part { min-height: 44px; padding-inline: 4px; }
-  .am__part--guess { padding-inline: 10px; }
+  .am { gap: 0.9rem; }
+  .am .am__main { display: contents; }
+  .am .am__stage { order: 1; }
+  .am .am__controls { order: 2; margin: 0; }
+  .am .am__parts {
+    order: 3; display: flex; align-items: center; gap: 8px;
+    margin-inline: calc(var(--page-gutter) * -1); padding: 2px var(--page-gutter) 8px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .am .am__parts::-webkit-scrollbar { display: none; }
+  .am .am__side { order: 4; }
+  .am .am__ctx { order: 5; margin: 0; }
+  .am .am__trace { order: 6; }
+  .am__parts-head { display: contents; }
+  .am__parts-head .am__h { flex: none; font-size: 14px; max-width: 5.2em; }
+  .am__parts-head:has(.am__link) .am__h { display: none; }
+  .am__parts-head .am__link { flex: none; order: -1; white-space: nowrap; min-height: 44px; }
+  .am__group { display: contents; }
+  .am__group-name, .am__switch, .am__part-note { display: none; }
+  .am .am__part {
+    flex: none; width: auto; min-height: 44px; margin: 0; padding: 8px 14px;
+    border: 1px solid var(--border-strong); border-left: 4px solid var(--g, var(--text-muted));
+    border-radius: var(--radius-md); background: var(--bg-card); white-space: nowrap;
+  }
+  .am .am__part.is-out { background: var(--bg-accent-fill); border-color: var(--bg-accent-fill); }
+  .am .am__part.is-out > span:first-child { color: var(--text-on-accent); }
+  .am .am__part.is-right { background: var(--bg-success); }
+  .am .am__part.is-wrong { opacity: 0.5; }
 }
 
 /* ── Stage */
 .am__stage {
   position: relative; overflow: hidden; border-radius: var(--radius-lg);
   background: var(--bg-card); border: 1px solid var(--border);
-  aspect-ratio: 16 / 10; width: 100%;
+  aspect-ratio: 16 / 9.4; width: 100%;
 }
 .am__canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 0.4s; }
 .am__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s; }
@@ -91,8 +120,11 @@
   position: absolute; left: 0; top: 0; padding: 2px 7px; border-radius: 5px; white-space: nowrap;
   font: 500 11.5px/1.45 var(--font-body); color: var(--text-h);
   background: color-mix(in srgb, var(--bg-card) 84%, transparent);
-  will-change: transform;
+  will-change: transform; opacity: 0; transition: opacity var(--dur) var(--ease);
 }
+/* All the names show before the run and on hover. During a run only the part that is working. */
+.am__label.is-shown, .am__label.is-on, .am__label.is-out { opacity: 1; }
+@media (hover: hover) { .am__stage:hover .am__label { opacity: 1; } }
 .am__label.is-on { background: var(--text-h); color: var(--bg); z-index: 3; }
 .am__label.is-out { color: var(--text-accent); text-decoration: line-through; }
 .am__label.is-on.is-out { color: var(--bg); }
@@ -222,3 +254,61 @@
 @media (min-width: 760px) {
   .vl__part, .vl__words > div { grid-template-columns: 260px minmax(0, 1fr); }
 }
+
+/* ── Front page: the machine in the hero */
+.hm { width: 100%; min-width: 0; }
+.hm__stage { position: relative; aspect-ratio: 16 / 10; }
+.hm__stage .am__canvas { cursor: pointer; }
+.hm__panel { max-width: 520px; margin: 4px auto 0; }
+.hm__ask { margin: 0 0 10px; font-size: 15px; font-weight: 500; color: var(--text-h); }
+.hm__parts { display: flex; flex-wrap: wrap; gap: 8px; }
+.hm__part {
+  min-height: 40px; padding: 8px 14px; border-radius: var(--radius-md); cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--bg-card);
+  font: 500 14px/1.3 var(--font-body); color: var(--text-h);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.hm__part:hover { border-color: var(--text-accent); }
+.hm__part[aria-pressed="true"] { background: var(--bg-accent-fill); border-color: var(--bg-accent-fill); color: var(--text-on-accent); }
+.hm__line { display: flex; align-items: center; min-height: 3.1em; margin: 8px 0 4px; font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--text-h); }
+.hm__line.is-bad { color: var(--text-danger); }
+.hm__quiet { font-weight: 400; font-size: 15px; color: var(--text-p); }
+.am__first { margin-top: 12px; }
+@media (max-width: 479px) { .hm__part { min-height: 44px; } }
+/* One column: the machine comes right after the promise, before the byline and the numbers. */
+@media (max-width: 1023px) {
+  .hero-split--machine .hero-split__text { display: contents; }
+  .hero-split--machine .hero-actions { margin-bottom: 0; }
+  .hero-split--machine .hero-split__art { order: 1; margin-top: 12px; }
+  .hero-split--machine .hero-by { order: 2; margin: 24px 0 8px; }
+  .hero-split--machine .proof-strip { order: 3; max-width: none; }
+}
+
+/* ── Front page: posts as a path */
+.path { margin: 0 0 3.5rem; }
+.path__title { margin: 0; font: 400 clamp(1.8rem, 3vw, 2.4rem)/1.1 var(--font-display); color: var(--text-h); scroll-margin-top: 88px; }
+.path__grid { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); margin-top: 1.75rem; }
+@media (min-width: 900px) { .path__grid { grid-template-columns: 1fr 1fr; } }
+.path__stage { min-width: 0; }
+.path__stage h3 { margin: 0; font: 600 19px/1.3 var(--font-body); color: var(--text-h); }
+.path__stage > p { margin: 3px 0 10px; font-size: 15px; line-height: 1.5; color: var(--text-p); }
+.path__stage ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
+.path__post {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 16px; align-items: baseline;
+  padding: 13px 0; border-top: 1px solid var(--border); text-decoration: none; color: inherit;
+}
+.path__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 400 21px/1.25 var(--font-display); color: var(--text-h); transition: color var(--dur) var(--ease); }
+.path__post:hover .path__name { color: var(--text-accent); }
+.path__min { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.path__desc {
+  grid-column: 1; max-width: 60ch; font-size: 14px; line-height: 1.5; color: var(--text-muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ── End of a post: open the machine with the matching part gone */
+.see-break { display: flex; align-items: center; gap: 24px; margin-top: 3rem; margin-bottom: 2rem; }
+.see-break img { width: 210px; height: auto; flex: none; }
+.see-break p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-p); }
+.see-break .see-break__title { font: 400 25px/1.2 var(--font-display); color: var(--text-h); margin-bottom: 2px; }
+.see-break ul { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; }
+@media (max-width: 559px) { .see-break { flex-direction: column; align-items: flex-start; gap: 8px; } }
