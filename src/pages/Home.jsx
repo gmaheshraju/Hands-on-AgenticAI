@@ -57,8 +57,7 @@ export default function Home() {
             The technology is the last word in the sentence, never the first.
           </p>
           <p className="home-philosophy__sub">
-            These frameworks train you to think constraint-first. That is what separates
-            a 30L offer from a 2Cr one: not more knowledge, but better judgment.
+            These frameworks train you to think constraint-first.
           </p>
         </div>
       </section>
