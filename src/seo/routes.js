@@ -37,6 +37,15 @@ export const ROUTES = [
   },
 
   {
+    path: '/visual-learning',
+    title: 'Agentic Visual Learning: An AI Agent You Can Break',
+    description:
+      'A 3D AI agent built from 13 parts: tools, skills, subagents, compaction, permission gates, checkpoints, memory, tracing, evals. Pull one out and watch the job fail.',
+    priority: '0.9',
+    changefreq: 'monthly',
+  },
+
+  {
     path: '/diagrams',
     title: `Architecture Diagrams: ${TOTALS.projects} Systems Drawn From Source`,
     description:
@@ -273,6 +282,7 @@ export function fullTitle(route) {
 
 // Each post gets its own 1200x630 card; every other page uses the site default.
 export function ogImageFor(route) {
+  if (route.path === '/visual-learning') return `${SITE_URL}/og/visual-learning.png`;
   return route.path.startsWith('/blog/')
     ? `${SITE_URL}/og/${route.path.slice('/blog/'.length)}.png`
     : OG_IMAGE;

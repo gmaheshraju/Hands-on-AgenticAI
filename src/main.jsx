@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './styles/fonts.css'
 import './styles/global.css'
+import './styles/machine.css'
 import App from './App.jsx'
 import { loadPage, pageForPath, NOT_FOUND_PAGE } from './routes/pages'
 

@@ -90,6 +90,7 @@ export default function Layout({ children }) {
   const isReading =
     pathname.startsWith('/blog/') || ROUTES.find((r) => r.path === pathname)?.kind === 'framework';
   const isIndex = pathname === '/' || pathname === '/blog';
+  const isWide = isIndex || pathname === '/visual-learning';
   useTabScrollReset(isReading);
   useCardSpotlight();
   useReadingTracker(isReading);
@@ -101,7 +102,7 @@ export default function Layout({ children }) {
       {isReading && <ReadingProgress />}
       {isReading && <PostToc />}
       <Nav />
-      <main id="main" className={`layout-main${isReading ? ' layout-main--post' : ''}${isIndex ? ' layout-main--wide' : ''}`}>
+      <main id="main" className={`layout-main${isReading ? ' layout-main--post' : ''}${isWide ? ' layout-main--wide' : ''}`}>
         {children}
         {isReading && <PostPager />}
         {isReading && <PostFooterCTA />}
@@ -142,6 +143,7 @@ function Footer() {
             <ul className="footer__links">
               <li><Link to="/">Agentic AI Playbook</Link></li>
               <li><Link to="/home">System Design Playbook</Link></li>
+              <li><Link to="/visual-learning">Agentic visual learning</Link></li>
               <li><Link to="/diagrams">Architecture diagrams</Link></li>
               <li><a href={PROJECTS_REPO} {...ext}>31 projects on GitHub</a></li>
             </ul>

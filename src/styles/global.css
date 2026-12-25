@@ -252,9 +252,18 @@ img { max-width: 100%; display: block; }
   color: var(--text-h);
   letter-spacing: -0.01em;
 }
-/* The full name plus three nav items needs ~720px; below that the monogram carries the brand. */
-@media (max-width: 719px) {
+/* The full name plus four nav items needs ~860px; below that the monogram carries the brand. */
+@media (max-width: 859px) {
   .nav__brand-text { display: none; }
+}
+/* On phones the Playbook link (same target) replaces the monogram, so every item fits at 360px. */
+@media (max-width: 479px) {
+  .nav__brand { display: none; }
+  .nav__links { flex: 1; justify-content: space-between; }
+}
+@media (max-width: 389px) {
+  .nav .nav__link { padding-inline: 2px; }
+  .nav .nav__cta { padding-inline: 10px; }
 }
 
 .nav__links {
@@ -1087,8 +1096,8 @@ html { scroll-behavior: smooth; }
 }
 
 @media (max-width: 479px) {
-  .nav__link { padding: 6px 8px; font-size: 12.5px; }
-  .nav__divider { margin: 0 4px; }
+  .nav__link { padding: 6px 6px; font-size: 12.5px; }
+  .nav__divider { display: none; }
   .decision__body { font-size: 15px; }
 }
 
@@ -1316,9 +1325,11 @@ html { scroll-behavior: smooth; }
 .nav__cta { margin-left: 6px; }
 .nav__cta::after { display: none; }
 .nav__label-short { display: none; }
-@media (max-width: 479px) {
+@media (max-width: 599px) {
   .nav__label-long { display: none; }
   .nav__label-short { display: inline; }
+}
+@media (max-width: 479px) {
   .nav__cta { margin-left: 2px; padding: 7px 12px; font-size: 12.5px; }
 }
 

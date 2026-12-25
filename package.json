@@ -8,6 +8,7 @@
     "build": "node scripts/check-css-vars.mjs && node scripts/post-meta.mjs && vite build && node scripts/prerender.mjs && node scripts/search-index.mjs && node scripts/check-slop.mjs --strict",
     "build:spa": "vite build",
     "lint": "oxlint",
+    "test": "node --test src/components/machine/model.test.mjs",
     "check:freshness": "node scripts/check-freshness.mjs",
     "check:slop": "node scripts/check-slop.mjs",
     "og": "node scripts/og-cards.mjs",

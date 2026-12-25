@@ -10,6 +10,7 @@ import { ROUTES } from '../seo/routes';
 const links = [
   { to: '/', label: 'Playbook', short: 'Playbook' },
   { to: '/home', label: 'System Design', short: 'Systems' },
+  { to: '/visual-learning', label: 'Visual Learning', short: 'Visual' },
 ];
 
 function isActive(to, pathname) {

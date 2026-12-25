@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Link-preview cards (og:image / twitter:image), one per blog post plus a site default.
 //
+//   npm run og -- visual-learning   # just one card
 //   npm run og        # writes public/og/<slug>.png and public/og/default.png (1200x630)
 //
 // Dev-time only: it drives the locally installed Google Chrome in headless mode, so the
@@ -52,8 +53,10 @@ function titleHtml(title) {
   return `${words.slice(0, -1).join(' ')} <em>${words.at(-1)}</em>`;
 }
 
-function cardHtml({ eyebrow, title, description, diagram }) {
-  const img = diagram && existsSync(join(diagrams, diagram))
+function cardHtml({ eyebrow, title, description, diagram, picture }) {
+  const img = picture
+    ? `<img style="position:absolute;right:-90px;top:70px;width:830px" src="file://${picture}">`
+    : diagram && existsSync(join(diagrams, diagram))
     ? `<img class="dia" src="file://${join(diagrams, diagram)}">`
     : `<div class="mono">M</div>`;
   return `<!doctype html><html><head><meta charset="utf-8">
@@ -97,6 +100,17 @@ async function main() {
   await mkdir(outDir, { recursive: true });
   const work = await mkdtemp(join(tmpdir(), 'og-cards-'));
   try {
+    const only = process.argv[2];
+    if (!only || only === 'visual-learning') {
+      await shoot(cardHtml({
+        eyebrow: 'curiousengineers.in',
+        title: 'Agentic visual learning',
+        description: 'One AI agent, 13 parts. Pull one out and watch the job go wrong.',
+        picture: join(root, 'public', 'visual-learning', 'machine.webp'),
+      }).replace('width:640px', 'width:380px'), join(outDir, 'visual-learning.png'), work);
+      console.log('og: visual-learning.png');
+      if (only) return;
+    }
     const posts = ROUTES.filter((r) => r.path.startsWith('/blog/'));
     for (const [i, r] of posts.entries()) {
       const slug = r.path.slice('/blog/'.length);
