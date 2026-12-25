@@ -18,10 +18,10 @@ export default class PageErrorBoundary extends Component {
     if (!this.state.failed) return this.props.children;
     return (
       <div style={{ maxWidth: 560, padding: '3rem 0 5rem' }} role="alert">
-        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 36, color: 'var(--text-h)', marginBottom: 12 }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'var(--fs-h2)', color: 'var(--text-h)', marginBottom: 12 }}>
           This page did not load
         </h1>
-        <p style={{ fontSize: 16, color: 'var(--text-p)', lineHeight: 1.7, marginBottom: 24 }}>
+        <p style={{ fontSize: 'var(--fs-read)', color: 'var(--text-p)', lineHeight: 1.7, marginBottom: 24 }}>
           Usually the connection dropped or the site was just updated. Reloading fixes both.
         </p>
         <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>

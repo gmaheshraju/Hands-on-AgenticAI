@@ -187,10 +187,10 @@ export default function RagDeepDive() {
       <div hidden={tab !== 4}><PitfallsPanel /></div>
 
       <FadeIn><div style={{ marginTop: 48, padding: '24px 28px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' }}>
-        <p style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>Hands-On Project</p>
-        <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Codebase Q&A with Hybrid RAG</p>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and production patterns for deep dive.</p>
-        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/05-rag-pipeline.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
+        <p style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', color: 'var(--text-accent)', marginBottom: 8 }}>Hands-On Project</p>
+        <p style={{ fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Codebase Q&A with Hybrid RAG</p>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and production patterns for deep dive.</p>
+        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/05-rag-pipeline.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
       </div></FadeIn>
     </div>
   );
@@ -576,16 +576,16 @@ function PitfallsPanel() {
 }
 
 const styles = {
-  back: { fontSize: 12, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-mono)', letterSpacing: '0.02em' },
-  eyebrow: { fontSize: 11, fontWeight: 500, color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8, fontFamily: 'var(--font-mono)' },
-  h1: { fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
-  subtitle: { fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
-  source: { fontSize: 12, color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
+  back: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-body)', },
+  eyebrow: { fontSize: 'var(--fs-note)', fontWeight: 500, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-body)' },
+  h1: { fontSize: 'var(--fs-h1)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
+  subtitle: { fontSize: 'var(--fs-lede)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
+  source: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
   sourceLink: { color: 'var(--text-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' },
-  sh: { fontSize: 'clamp(24px, 2.4vw, 30px)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
-  ss: { fontSize: 16, color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
+  sh: { fontSize: 'var(--fs-h2)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
+  ss: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
   anti: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 15, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 15, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-read)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-read)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroMachine from '../components/machine/HeroMachine';
+import WorkInvite from '../components/WorkInvite';
 import META from '../data/postMeta.json';
 import { ROUTES } from '../seo/routes';
 import { TOTALS } from '../data/diagrams';
@@ -32,7 +33,7 @@ export default function Blog() {
           </p>
           <p className="hero-by rise" style={{ '--i': 3 }}>
             <span className="nav__monogram" aria-hidden="true">M</span>
-            <span>By <strong>{AUTHOR_NAME}</strong>, who builds AI agent systems that run in production unattended.</span>
+            <span>By <strong>{AUTHOR_NAME}</strong>, who builds AI agent systems that run in production unattended, and consults on them.</span>
           </p>
           <div className="hero-actions rise" style={{ '--i': 4 }}>
             <Link
@@ -96,6 +97,8 @@ export default function Blog() {
           ))}
         </div>
       </section>
+
+      <WorkInvite />
     </div>
   );
 }
@@ -109,7 +112,7 @@ const styles = {
     borderBottomColor: 'var(--border)',
   },
   h1: {
-    fontSize: 'clamp(40px, 4.6vw, 64px)',
+    fontSize: 'var(--fs-h1)',
     fontWeight: 400,
     color: 'var(--text-h)',
     lineHeight: 1.08,
@@ -122,7 +125,7 @@ const styles = {
     color: 'var(--text-accent)',
   },
   tagline: {
-    fontSize: 'clamp(16px, 1.25vw, 19px)',
+    fontSize: 'var(--fs-lede)',
     color: 'var(--text-p)',
     lineHeight: 1.65,
     marginBottom: 18,

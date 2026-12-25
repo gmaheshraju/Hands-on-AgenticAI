@@ -447,10 +447,10 @@ export default function EvalEngineering() {
       <div hidden={tab !== 4}><MetricsPanel /></div>
 
       <FadeIn><div style={{ marginTop: 48, padding: '24px 28px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' }}>
-        <p style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>Hands-On Project</p>
-        <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>RAG Eval Harness</p>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep dive exercises.</p>
-        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/08-eval-engineering.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
+        <p style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', color: 'var(--text-accent)', marginBottom: 8 }}>Hands-On Project</p>
+        <p style={{ fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>RAG Eval Harness</p>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep dive exercises.</p>
+        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/08-eval-engineering.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
       </div></FadeIn>
     </div>
   );
@@ -642,7 +642,7 @@ function FrameworksPanel() {
 
 
       <FadeIn delay={350}><Decision question="Agents: evaluate the trajectory or just the final answer?">
-        <p style={{ fontSize: 13, lineHeight: 1.7, color: 'var(--text-p)' }}>
+        <p style={{ fontSize: 'var(--fs-ui)', lineHeight: 1.7, color: 'var(--text-p)' }}>
           Everything above assumes a single input &rarr; single output. Agents break that assumption: a research agent might make 8 tool calls, retry twice, and re-plan once before answering. Scoring only the final answer hides where and why it went wrong, and lets you pass a run that got the right answer for the wrong reasons.
         </p>
         <br />
@@ -695,7 +695,7 @@ function JudgePanel() {
       </Decision></FadeIn>
 
       <FadeIn delay={250}><Decision question="How do you handle position bias?">
-        <p style={{ fontSize: 13, lineHeight: 1.7, color: 'var(--text-p)' }}>
+        <p style={{ fontSize: 'var(--fs-ui)', lineHeight: 1.7, color: 'var(--text-p)' }}>
           LLM judges favor whichever answer they see first. The effect is well documented (Zheng et al., 2023, &quot;Judging LLM-as-a-Judge&quot;), and its size varies by model, prompt and task, so measure it on your own judge: run a sample both ways and count how often the winner flips. If you&apos;re using an LLM judge to compare two model outputs, a naive single-order comparison is unreliable.
         </p>
         <br />
@@ -836,7 +836,7 @@ function MetricsPanel() {
       </Decision></FadeIn>
 
       <FadeIn delay={100}><Decision question="Setting SLOs for AI systems">
-        <p style={{ fontSize: 13, lineHeight: 1.7, color: 'var(--text-p)' }}>
+        <p style={{ fontSize: 'var(--fs-ui)', lineHeight: 1.7, color: 'var(--text-p)' }}>
           SLOs turn vague quality goals into concrete alerts. These thresholds are calibrated from real production systems. Adjust them for your domain:
         </p>
         <br />
@@ -877,10 +877,10 @@ function MetricsPanel() {
 }
 
 const styles = {
-  back: { fontSize: 12, color: 'var(--text-muted)', textDecoration: 'none', fontFamily: 'var(--font-mono)' },
-  eyebrow: { fontSize: 11, fontWeight: 500, color: 'var(--text-accent)', letterSpacing: '0.08em', marginBottom: 8, textTransform: 'uppercase', fontFamily: 'var(--font-mono)' },
-  h1: { fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
-  subtitle: { fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
-  sh: { fontSize: 'clamp(24px, 2.4vw, 30px)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
-  ss: { fontSize: 16, color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
+  back: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', textDecoration: 'none', fontFamily: 'var(--font-body)' },
+  eyebrow: { fontSize: 'var(--fs-note)', fontWeight: 500, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-body)' },
+  h1: { fontSize: 'var(--fs-h1)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
+  subtitle: { fontSize: 'var(--fs-lede)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
+  sh: { fontSize: 'var(--fs-h2)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
+  ss: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
 };

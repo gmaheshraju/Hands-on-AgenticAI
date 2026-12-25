@@ -24,7 +24,7 @@
 
 **Core technologies:** Node.js · Python · JavaScript · SQLite · Vector search · Server-Sent Events · React 19 · Model Context Protocol · Ollama / NVIDIA / Google Gemini LLM APIs.
 
-**Contact:** 🌐 [curiousengineers.in](https://curiousengineers.in) · 💼 [LinkedIn](https://www.linkedin.com/in/gmaheshraju/) · ✍️ [Medium](https://medium.com/@gmaheshraju) · 💻 [GitHub](https://github.com/gmaheshraju) · ✉️ [maheshraju1218@gmail.com](mailto:maheshraju1218@gmail.com)
+**Contact:** 🌐 [curiousengineers.in](https://curiousengineers.in) · 💼 [LinkedIn](https://www.linkedin.com/in/gmaheshraju/) · ✍️ [Medium](https://medium.com/@gmaheshraju) · 💻 [GitHub](https://github.com/gmaheshraju) · ✉️ [mahesh@curiousengineers.in](mailto:mahesh@curiousengineers.in)
 
 ---
 

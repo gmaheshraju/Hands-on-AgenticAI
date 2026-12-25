@@ -423,7 +423,7 @@ function AntiPatternsPanel() {
 
 const styles = {
   anti: { background: 'var(--bg-card)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 13, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 13, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-ui)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

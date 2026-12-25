@@ -85,13 +85,13 @@ export default function Subscribe() {
 
 const styles = {
   form: { display: 'flex', flexDirection: 'column', gap: 10, marginTop: 20 },
-  label: { fontSize: 13, color: 'var(--text-p)', lineHeight: 1.6 },
+  label: { fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.6 },
   row: { display: 'flex', flexWrap: 'wrap', gap: 8 },
   input: {
     flex: '1 1 220px',
     minWidth: 0,
     padding: '9px 14px',
-    fontSize: 13,
+    fontSize: 'var(--fs-ui)',
     fontFamily: 'var(--font-body)',
     color: 'var(--text-h)',
     background: 'var(--bg-card)',
@@ -100,7 +100,7 @@ const styles = {
   },
   button: {
     padding: '9px 20px',
-    fontSize: 13,
+    fontSize: 'var(--fs-ui)',
     fontWeight: 600,
     fontFamily: 'var(--font-body)',
     color: 'var(--text-on-accent)',
@@ -110,6 +110,6 @@ const styles = {
     cursor: 'pointer',
   },
   honeypot: { position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 },
-  done: { fontSize: 13, color: 'var(--text-accent)', marginTop: 20, lineHeight: 1.6 },
-  error: { fontSize: 12, color: 'var(--text-danger)', lineHeight: 1.6 },
+  done: { fontSize: 'var(--fs-note)', color: 'var(--text-accent)', marginTop: 20, lineHeight: 1.6 },
+  error: { fontSize: 'var(--fs-note)', color: 'var(--text-danger)', lineHeight: 1.6 },
 };

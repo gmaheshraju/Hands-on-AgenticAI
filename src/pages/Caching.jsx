@@ -173,7 +173,7 @@ function InvalidationPanel() {
           <Step n="3" text="Thread B deletes cache key" />
           <Step n="4" text="Thread A writes to cache: price = $100 (stale!)" />
         </div>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.7, marginTop: 12 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.7, marginTop: 12 }}>
           Thread A's cache write happens AFTER Thread B's delete, so the cache now holds stale data ($100) indefinitely. Fix: use a TTL as a safety net (stale data expires), or use a cache lock / lease mechanism (Facebook's Memcached paper describes "leases" that prevent this exact race).
         </p>
       </div>
@@ -188,8 +188,8 @@ function InvalidationPanel() {
 function Step({ n, text }) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 6 }}>
-      <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-accent)', background: 'var(--bg-accent)', borderRadius: 'var(--radius-full)', padding: '2px 8px', flexShrink: 0 }}>{n}</span>
-      <span style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.5 }}>{text}</span>
+      <span style={{ fontSize: 'var(--fs-note)', fontWeight: 700, color: 'var(--text-accent)', background: 'var(--bg-accent)', borderRadius: 'var(--radius-full)', padding: '2px 8px', flexShrink: 0 }}>{n}</span>
+      <span style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.5 }}>{text}</span>
     </div>
   );
 }
@@ -289,7 +289,7 @@ function RealSystemsPanel() {
                 {sys.name}
                 <span style={{ ...styles.chev, transform: ex ? 'rotate(180deg)' : 'rotate(0)' }}>▼</span>
               </p>
-              {ex && <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.7, marginTop: 10 }}>{sys.detail}</p>}
+              {ex && <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.7, marginTop: 10 }}>{sys.detail}</p>}
             </div>
           );
         })}
@@ -344,18 +344,18 @@ function AntiPatternsPanel() {
 const styles = {
 
   card: { background: 'var(--bg-card)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', cursor: 'pointer', transition: 'all var(--dur) var(--ease)' },
-  cardName: { fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
-  chev: { fontSize: 10, color: 'var(--text-muted)', transition: 'transform var(--dur) var(--ease)' },
-  cardTldr: { fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5 },
+  cardName: { fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+  chev: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', transition: 'transform var(--dur) var(--ease)' },
+  cardTldr: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', lineHeight: 1.5 },
   detail: { marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)' },
-  row: { display: 'flex', gap: 10, marginBottom: 10, fontSize: 13, lineHeight: 1.6 },
-  label: { color: 'var(--text-muted)', minWidth: 90, flexShrink: 0, fontWeight: 500, fontSize: 12 },
+  row: { display: 'flex', gap: 10, marginBottom: 10, fontSize: 'var(--fs-ui)', lineHeight: 1.6 },
+  label: { color: 'var(--text-muted)', minWidth: 90, flexShrink: 0, fontWeight: 500, fontSize: 'var(--fs-note)' },
   val: { color: 'var(--text-p)' },
 
   race: { background: 'var(--bg-code)', borderRadius: 'var(--radius-sm)', padding: '14px 16px' },
 
   anti: { background: 'var(--bg-card)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 13, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 13, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-ui)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

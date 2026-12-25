@@ -15,10 +15,10 @@ export default function ComingSoon({ number, title, description }) {
 }
 
 const styles = {
-  eyebrow: { fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 6 },
-  h1: { fontSize: 32, fontWeight: 700, color: 'var(--text-h)', marginBottom: 12, lineHeight: 1.2, fontFamily: 'var(--font-display)' },
-  desc: { fontSize: 15, color: 'var(--text-p)', lineHeight: 1.7, marginBottom: 28 },
+  eyebrow: { fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 6 },
+  h1: { fontSize: 'var(--fs-h2)', fontWeight: 700, color: 'var(--text-h)', marginBottom: 12, lineHeight: 1.2, fontFamily: 'var(--font-display)' },
+  desc: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', lineHeight: 1.7, marginBottom: 28 },
   box: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '2rem', textAlign: 'center', marginBottom: 24 },
-  boxText: { fontSize: 14, color: 'var(--text-muted)' },
-  back: { fontSize: 14, fontWeight: 500, color: 'var(--text-accent)', textDecoration: 'none' },
+  boxText: { fontSize: 'var(--fs-ui)', color: 'var(--text-muted)' },
+  back: { fontSize: 'var(--fs-ui)', fontWeight: 500, color: 'var(--text-accent)', textDecoration: 'none' },
 };

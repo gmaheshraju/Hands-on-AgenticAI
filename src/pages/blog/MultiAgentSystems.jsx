@@ -223,10 +223,10 @@ export default function MultiAgentSystems() {
       <div hidden={tab !== 4}><AntiPatternsPanel /></div>
 
       <FadeIn><div style={{ marginTop: 48, padding: '24px 28px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' }}>
-        <p style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>Hands-On Project</p>
-        <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Multi-Agent Content Pipeline</p>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep dive into production patterns.</p>
-        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/04-multi-agent-systems.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
+        <p style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', color: 'var(--text-accent)', marginBottom: 8 }}>Hands-On Project</p>
+        <p style={{ fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Multi-Agent Content Pipeline</p>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep dive into production patterns.</p>
+        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/04-multi-agent-systems.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
       </div></FadeIn>
     </div>
   );
@@ -366,20 +366,20 @@ function PatternsPanel() {
       <ConceptNote />
 
       <div style={{ background: 'var(--bg-code)', borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', borderRightWidth: 1, borderRightStyle: 'solid', borderRightColor: 'var(--border)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--bg-accent-strong)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 16 }}>
-        <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>MAHESH'S EVOLUTION FRAMEWORK</p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-body)', }}>Mahesh's evolution framework</p>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           <strong>Level 1: Single Agent.</strong> One LLM with tools. Handles 80% of use cases. ChatGPT, basic Claude conversations.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           <strong>Level 2: Sequential Agents.</strong> Pipeline: Agent A {'>'} Agent B {'>'} Agent C. Each specializes. Like Unix pipes.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           <strong>Level 3: Agent Teams.</strong> Predefined roles, a leader delegates tasks, agents report back. "Fears being wrong," so it narrows and verifies before responding. Claude Code's subagent system is here.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           <strong>Level 4: Agent Swarm.</strong> A goal agent auto-spawns workers, a synthesizer clusters findings. "Fears missing something," so it explores in parallel. Kimi's Deep Research is here.
         </p>
-        <p style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6, marginTop: 8, fontStyle: 'italic' }}>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', lineHeight: 1.6, marginTop: 8, fontStyle: 'italic' }}>
           My warning: "Multi-agent systems can burn tokens fast unless you constrain agent count + tool usage." Most teams should stay at Level 2-3.
         </p>
       </div>
@@ -398,7 +398,7 @@ function PatternsPanel() {
       </Decision></FadeIn>
 
       <FadeIn delay={80}><Decision question="2. Pipeline pattern (sequential)">
-        Agents arranged in a chain: the output of agent A becomes the input of agent B. Like a Unix pipe: <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>research | draft | review | edit</code>
+        Agents arranged in a chain: the output of agent A becomes the input of agent B. Like a Unix pipe: <code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>research | draft | review | edit</code>
         <br /><br />
         <strong>Pros:</strong> Simple mental model. Each agent has a single responsibility. Easy to test each stage independently.
         <br /><br />
@@ -731,21 +731,21 @@ function AntiPatternsPanel() {
 }
 
 const styles = {
-  back: { fontSize: 12, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-mono)', letterSpacing: '0.02em' },
-  eyebrow: { fontSize: 11, fontWeight: 500, color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8, fontFamily: 'var(--font-mono)' },
-  h1: { fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
-  subtitle: { fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
-  source: { fontSize: 12, color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
+  back: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-body)', },
+  eyebrow: { fontSize: 'var(--fs-note)', fontWeight: 500, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-body)' },
+  h1: { fontSize: 'var(--fs-h1)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
+  subtitle: { fontSize: 'var(--fs-lede)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
+  source: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
   sourceLink: { color: 'var(--text-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' },
-  sh: { fontSize: 'clamp(24px, 2.4vw, 30px)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
-  ss: { fontSize: 16, color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
+  sh: { fontSize: 'var(--fs-h2)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
+  ss: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
   systemCard: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 12 },
-  systemName: { fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 10, fontFamily: 'var(--font-display)' },
-  systemDetail: { display: 'flex', gap: 12, marginBottom: 8, fontSize: 13, lineHeight: 1.6 },
-  sysLabel: { color: 'var(--text-accent)', minWidth: 80, flexShrink: 0, fontWeight: 600, fontSize: 11, fontFamily: 'var(--font-mono)', letterSpacing: '0.02em', paddingTop: 2 },
+  systemName: { fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 10, fontFamily: 'var(--font-body)' },
+  systemDetail: { display: 'flex', gap: 12, marginBottom: 8, fontSize: 'var(--fs-ui)', lineHeight: 1.6 },
+  sysLabel: { color: 'var(--text-accent)', minWidth: 80, flexShrink: 0, fontWeight: 600, fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', paddingTop: 2 },
   sysVal: { color: 'var(--text-p)' },
   anti: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 15, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 15, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-read)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-read)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

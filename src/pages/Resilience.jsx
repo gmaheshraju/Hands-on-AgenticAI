@@ -157,7 +157,7 @@ function RetriesPanel() {
         </p>
         <p className="page-body">
           <Pill type="green">Full jitter</Pill> is the gold standard:
-          {' '}<code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+          {' '}<code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>
           sleep = random(0, min(cap, base * 2^attempt))</code>. This
           spreads retries uniformly across the backoff window. AWS's own
           analysis showed full jitter completes all work fastest with the
@@ -165,7 +165,7 @@ function RetriesPanel() {
         </p>
         <p className="page-body">
           <Pill type="amber">Decorrelated jitter</Pill> is an alternative:
-          {' '}<code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+          {' '}<code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>
           sleep = min(cap, random(base, prev_sleep * 3))</code>. Slightly
           more aggressive on early retries, slightly more spread on later
           ones. Either works; just never use plain exponential without jitter.
@@ -343,7 +343,7 @@ function BulkheadsPanel() {
         </p>
         <p className="page-body">
           In practice: use separate database users or connection pool
-          instances with different <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+          instances with different <code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>
           max_connections</code> settings. At the infrastructure layer,
           PgBouncer or ProxySQL can enforce per-pool limits in front of
           the database.
@@ -448,10 +448,10 @@ function DegradationPanel() {
           support escalations.
         </p>
         <p className="page-body">
-          Implementation: set <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+          Implementation: set <code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>
           Cache-Control: max-age=60, stale-if-error=3600</code>. This says
           "cache for 60s normally, but if origin is a 5xx, serve stale data
-          up to 1 hour." The <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+          up to 1 hour." The <code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>
           stale-if-error</code> directive is your degradation policy in a
           single HTTP header.
         </p>
@@ -482,7 +482,7 @@ function DegradationPanel() {
         </p>
         <p className="page-body">
           <strong>3. Client-cooperative shedding</strong> -- return 503 with
-          <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+          <code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>
           {' '}Retry-After: 30</code> and trust clients to back off. Works
           in API ecosystems where you control the client SDK.
         </p>
@@ -692,7 +692,7 @@ export default function Resilience() {
 /* ───────── Styles ───────── */
 const styles = {
   anti: { background: 'var(--bg-card)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 13, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 13, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-ui)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

@@ -201,10 +201,10 @@ export default function AgentHarness() {
       <div hidden={tab !== 4}><ProdOpsPanel /></div>
 
       <FadeIn><div style={{ marginTop: 48, padding: '24px 28px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' }}>
-        <p style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>Hands-On Project</p>
-        <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Research Agent with Observable Harness</p>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep-dive production patterns.</p>
-        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/03-agent-harness.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
+        <p style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', color: 'var(--text-accent)', marginBottom: 8 }}>Hands-On Project</p>
+        <p style={{ fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Research Agent with Observable Harness</p>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep-dive production patterns.</p>
+        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/03-agent-harness.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
       </div></FadeIn>
     </div>
   );
@@ -321,20 +321,20 @@ function LoopPanel() {
       <ConceptNote />
 
       <div style={{ background: 'var(--bg-code)', borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', borderRightWidth: 1, borderRightStyle: 'solid', borderRightColor: 'var(--border)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--bg-accent-strong)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 16 }}>
-        <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>MAHESH'S HARNESS COMPONENTS</p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-body)', }}>Mahesh's harness components</p>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           The harness is the complete runtime that wraps the LLM, of which the loop is one part. I break it into layers:
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
           <strong>1. Memory System.</strong> Procedural (SKILL.md), Semantic (vector DB), Episodic (conversation log). Injected into context at the Observe step.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
           <strong>2. Tool Execution Layer.</strong> Sandboxed function calls with timeout and retry logic. The harness executes tools, not the LLM.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
           <strong>3. Evaluation Gate.</strong> "Ship the fix or fix the bug." After each iteration, the harness checks: did this action move us closer to the goal? If not, inject corrective context and re-run.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
           <strong>4. Observability Layer.</strong> Traces, metrics, cost tracking. I specifically call out Langfuse and LangSmith for LLM-specific tracing.
         </p>
       </div>
@@ -482,7 +482,7 @@ function ErrorPanel() {
           <li>Database query times out → Try a cached version</li>
           <li>Code execution fails → Ask the LLM to reason about the code instead</li>
         </ul>
-        <strong>Pattern:</strong> Define fallback chains per tool category: <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>search: [tavily, serper, brave]</code>. The harness tries each in order. Log which fallback was used. If the primary tool fails {'>'} 10% of the time, investigate.
+        <strong>Pattern:</strong> Define fallback chains per tool category: <code style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)' }}>search: [tavily, serper, brave]</code>. The harness tries each in order. Log which fallback was used. If the primary tool fails {'>'} 10% of the time, investigate.
       </Decision></FadeIn>
 
       <FadeIn delay={160}><Decision question="Graceful degradation: partial answers">
@@ -695,12 +695,12 @@ function ProdOpsPanel() {
 }
 
 const styles = {
-  back: { fontSize: 12, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-mono)', letterSpacing: '0.02em' },
-  eyebrow: { fontSize: 11, fontWeight: 500, color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8, fontFamily: 'var(--font-mono)' },
-  h1: { fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
-  subtitle: { fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
-  source: { fontSize: 12, color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
+  back: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-body)', },
+  eyebrow: { fontSize: 'var(--fs-note)', fontWeight: 500, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-body)' },
+  h1: { fontSize: 'var(--fs-h1)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
+  subtitle: { fontSize: 'var(--fs-lede)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
+  source: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
   sourceLink: { color: 'var(--text-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' },
-  sh: { fontSize: 'clamp(24px, 2.4vw, 30px)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
-  ss: { fontSize: 16, color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
+  sh: { fontSize: 'var(--fs-h2)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
+  ss: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
 };

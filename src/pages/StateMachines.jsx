@@ -73,7 +73,7 @@ function StateMachinesPanel() {
         Separating guards from side effects is critical: guards are synchronous and
         determine whether the transition is allowed; side effects are often async and
         must not block the transition decision.
-        <div style={{ marginTop: 10, fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.8 }}>
+        <div style={{ marginTop: 10, fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)', color: 'var(--text-muted)', lineHeight: 1.8 }}>
           PLACED + payment_received [guard: amount_matches] → CONFIRMED + [emit: order.confirmed]<br/>
           CONFIRMED + warehouse_picked → PICKING + [emit: picking.started]<br/>
           PICKING + handed_to_carrier → SHIPPED + [emit: shipment.created]<br/>
@@ -288,8 +288,8 @@ function DesignProblemPanel() {
         borderRadius: 'var(--radius-md)',
         padding: '14px 18px', marginBottom: 16
       }}>
-        <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Requirements</p>
-        <ul style={{ fontSize: 12, color: 'var(--text-p)', lineHeight: 1.8, paddingLeft: 18, margin: 0 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Requirements</p>
+        <ul style={{ fontSize: 'var(--fs-note)', color: 'var(--text-p)', lineHeight: 1.8, paddingLeft: 18, margin: 0 }}>
           <li>States: CREATED → PAYMENT_PENDING → CONFIRMED → PICKING → SHIPPED → DELIVERED</li>
           <li>Cancellation allowed from CREATED, PAYMENT_PENDING, CONFIRMED (before picking starts)</li>
           <li>Cancellation from CONFIRMED requires inventory release + refund</li>
@@ -486,7 +486,7 @@ function AntiPatternsPanel() {
 
 const styles = {
   anti: { background: 'var(--bg-card)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 13, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 13, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-ui)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

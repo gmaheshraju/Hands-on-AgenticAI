@@ -355,8 +355,8 @@ function DesignProblemPanel() {
       </p>
 
       <div style={{ background: 'var(--bg-card)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 'var(--radius-md)', padding: '14px 18px', marginBottom: 16 }}>
-        <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Requirements</p>
-        <ul style={{ fontSize: 12, color: 'var(--text-p)', lineHeight: 1.8, paddingLeft: 18, margin: 0 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Requirements</p>
+        <ul style={{ fontSize: 'var(--fs-note)', color: 'var(--text-p)', lineHeight: 1.8, paddingLeft: 18, margin: 0 }}>
           <li>Generate short URLs (7-char base62 = 3.5 trillion combinations)</li>
           <li>Redirect short URL → original URL with 301/302</li>
           <li>100M URLs stored, 10K reads/sec, 500 writes/sec</li>
@@ -395,16 +395,16 @@ const styles = {
 
   dbGrid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 },
   dbCard: { background: 'var(--bg-card)', border: '1px solid', borderRadius: 'var(--radius-md)', padding: '16px 18px', cursor: 'pointer', transition: 'all var(--dur) var(--ease)' },
-  dbName: { fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
-  dbChev: { fontSize: 10, color: 'var(--text-muted)', transition: 'transform var(--dur) var(--ease)' },
-  dbTldr: { fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5 },
+  dbName: { fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+  dbChev: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', transition: 'transform var(--dur) var(--ease)' },
+  dbTldr: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', lineHeight: 1.5 },
   dbDetail: { marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)' },
-  dbRow: { display: 'flex', gap: 10, marginBottom: 8, fontSize: 13, lineHeight: 1.6 },
-  dbLabel: { color: 'var(--text-muted)', minWidth: 72, flexShrink: 0, fontWeight: 500, fontSize: 12 },
+  dbRow: { display: 'flex', gap: 10, marginBottom: 8, fontSize: 'var(--fs-ui)', lineHeight: 1.6 },
+  dbLabel: { color: 'var(--text-muted)', minWidth: 72, flexShrink: 0, fontWeight: 500, fontSize: 'var(--fs-note)' },
   dbVal: { color: 'var(--text-p)' },
 
   anti: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 13, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 13, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-ui)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

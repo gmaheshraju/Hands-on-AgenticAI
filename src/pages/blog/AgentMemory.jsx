@@ -163,10 +163,10 @@ export default function AgentMemory() {
       <div hidden={tab !== 4}><DeepDivePanel /></div>
 
       <FadeIn><div style={{ marginTop: 48, padding: '24px 28px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' }}>
-        <p style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>Hands-On Project</p>
-        <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Personal CRM with Cross-Session Memory</p>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and production patterns.</p>
-        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/02-agent-memory.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
+        <p style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', color: 'var(--text-accent)', marginBottom: 8 }}>Hands-On Project</p>
+        <p style={{ fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>Personal CRM with Cross-Session Memory</p>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and production patterns.</p>
+        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/02-agent-memory.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
       </div></FadeIn>
     </div>
   );
@@ -299,14 +299,14 @@ function MemoryTypesPanel() {
       <ConceptNote />
 
       <div style={{ background: 'var(--bg-code)', borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', borderRightWidth: 1, borderRightStyle: 'solid', borderRightColor: 'var(--border)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--bg-accent-strong)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 16 }}>
-        <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>MAHESH'S THREE PILLARS</p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-body)', }}>Mahesh's three pillars</p>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           <strong>Procedural Memory (SKILL.md).</strong> "How to do things." Stored as markdown files: deployment procedures, coding patterns, tool usage instructions. Claude Code's CLAUDE.md is exactly this. The agent reads them before acting.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           <strong>Semantic Memory (Vector DB + RAG).</strong> "Facts about the world." Product catalogs, documentation, knowledge bases. Retrieved via top-K similarity search when the query matches.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 6 }}>
           <strong>Episodic Memory (Dated Log).</strong> "What happened before." Past conversations, decisions, outcomes. Timestamped and searchable. This is where the consolidation gate matters.
         </p>
       </div>
@@ -352,21 +352,21 @@ function MemoryTypesPanel() {
 
       <FadeIn delay={160}>
         <div style={{ background: 'var(--bg-code)', borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', borderRightWidth: 1, borderRightStyle: 'solid', borderRightColor: 'var(--border)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--bg-accent-strong)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 16 }}>
-          <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 10, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>THE AGENT MEMORY STACK</p>
+          <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 10, fontFamily: 'var(--font-body)', }}>The agent memory stack</p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
             <strong>Working Memory: "The desk."</strong> The active context the model sees RIGHT NOW. The model only ever works at the desk. A bigger context window means a bigger desk, not better memory. Everything the model reasons about must be on this desk. If it is not in the context window, it does not exist for that turn.
           </p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
             <strong>Episodic Memory: What happened.</strong> Specific sessions, investigations, tool calls: records pinned to a WHEN (timestamp). Stored as logs with time + session ID. The raw audit trail. You query it when you need to know "what did we try last Tuesday" or "what broke during the deploy."
           </p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
             <strong>Semantic Memory: Standing knowledge.</strong> Facts that float free of any particular session: repo paths, conventions, user preferences, architectural decisions. Tied to a domain, not a moment. Risk: facts get old. A convention documented six months ago may no longer apply. Staleness is the failure mode, not absence.
           </p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 0 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 0 }}>
             <strong>Procedural Memory: The how-to layer.</strong> Tool schemas, skill files, runbooks, deployment checklists. Often the least obvious type: people call it "tools" or "automation," but it is stored knowledge about how work should be done. A CLAUDE.md file is procedural memory. A CI pipeline definition is procedural memory. The agent reads these before acting, not during.
           </p>
         </div>
@@ -617,29 +617,29 @@ function DeepDivePanel() {
 
       <FadeIn delay={160}>
         <div style={{ background: 'var(--bg-code)', borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', borderRightWidth: 1, borderRightStyle: 'solid', borderRightColor: 'var(--border)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--bg-accent-strong)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 16 }}>
-          <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 10, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>FORGETTING AS HYGIENE</p>
+          <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 10, fontFamily: 'var(--font-body)', }}>Forgetting as hygiene</p>
 
           <Insight>
             An agent with perfect recall and no forgetting is the coworker who answers every question by reading out their entire diary.
           </Insight>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
             Memory systems need a garbage collector. Four forgetting strategies that separate production systems from toy demos:
           </p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
             <strong>1. Temporal decay.</strong> Older memories lose priority unless explicitly pinned. A preference stated six months ago matters less than one stated yesterday, unless the system marks it as durable. Default behavior: recency wins. Override: pin important facts with a decay-exempt flag.
           </p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
             <strong>2. Contradiction handling.</strong> When a new fact conflicts with an old one, the old fact must be updated, not left to silently coexist. "User prefers Python" followed by "User now prefers Rust" should produce one current fact, not two competing ones. Preserve the old fact as history (audit trail), but demote it from active retrieval.
           </p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
             <strong>3. Compression.</strong> The ladder: raw sessions compress into summaries, summaries compress into facts, facts compress into procedures. Each level loses fidelity but gains density. A 50-turn debugging session becomes a 3-line summary becomes a single fact: "pgvector requires explicit index creation for HNSW." The original session stays in cold storage for audit; only the compressed form lives in active retrieval.
           </p>
 
-          <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 0 }}>
+          <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 0 }}>
             <strong>4. Manual curation.</strong> Production-facing rules need human ownership. Automated consolidation handles the bulk, but high-stakes memories (deployment procedures, security policies, architectural decisions) should be curated by a human. The agent proposes, the human approves. This is not a weakness of the system; it is the system working correctly.
           </p>
         </div>
@@ -667,21 +667,21 @@ function DeepDivePanel() {
 }
 
 const styles = {
-  back: { fontSize: 12, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-mono)', letterSpacing: '0.02em' },
-  eyebrow: { fontSize: 11, fontWeight: 500, color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8, fontFamily: 'var(--font-mono)' },
-  h1: { fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
-  subtitle: { fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
-  source: { fontSize: 12, color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
+  back: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', marginBottom: 16, fontFamily: 'var(--font-body)', },
+  eyebrow: { fontSize: 'var(--fs-note)', fontWeight: 500, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-body)' },
+  h1: { fontSize: 'var(--fs-h1)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
+  subtitle: { fontSize: 'var(--fs-lede)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
+  source: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
   sourceLink: { color: 'var(--text-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' },
-  sh: { fontSize: 'clamp(24px, 2.4vw, 30px)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
-  ss: { fontSize: 16, color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
+  sh: { fontSize: 'var(--fs-h2)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
+  ss: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
   systemCard: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 12 },
-  systemName: { fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 10, fontFamily: 'var(--font-display)' },
-  systemDetail: { display: 'flex', gap: 12, marginBottom: 8, fontSize: 13, lineHeight: 1.6 },
-  sysLabel: { color: 'var(--text-accent)', minWidth: 80, flexShrink: 0, fontWeight: 600, fontSize: 11, fontFamily: 'var(--font-mono)', letterSpacing: '0.02em', paddingTop: 2 },
+  systemName: { fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 10, fontFamily: 'var(--font-body)' },
+  systemDetail: { display: 'flex', gap: 12, marginBottom: 8, fontSize: 'var(--fs-ui)', lineHeight: 1.6 },
+  sysLabel: { color: 'var(--text-accent)', minWidth: 80, flexShrink: 0, fontWeight: 600, fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', paddingTop: 2 },
   sysVal: { color: 'var(--text-p)' },
   anti: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 15, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 15, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-read)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-read)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

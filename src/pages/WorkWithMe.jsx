@@ -4,6 +4,7 @@ import FadeIn from '../components/FadeIn';
 import { TOTALS } from '../data/diagrams';
 import { EMAIL, LINKEDIN, PROJECTS_REPO } from '../data/contact';
 import { posts } from '../data/posts';
+import { PART } from '../components/machine/parts';
 import guardrailsSvg from '../../docs/diagrams/guardrails_v1/guardrails.svg?raw';
 
 // Clarity custom events feed the consulting funnel (homepage → this page →
@@ -15,7 +16,10 @@ const track = (name) => window.clarity?.('event', name);
 // effort: which surface actually produces inquiries.
 function inquirySubject() {
   if (typeof window === 'undefined') return 'Project inquiry';
-  if (new URLSearchParams(window.location.search).get('from') === 'post') {
+  const q = new URLSearchParams(window.location.search);
+  const part = PART[q.get('part')];
+  if (part) return `Project inquiry (my agent and the ${part.name.toLowerCase()})`;
+  if (q.get('from') === 'post') {
     return 'Project inquiry (from the playbook)';
   }
   const ref = document.referrer || '';
@@ -28,6 +32,7 @@ function inquirySubject() {
 const services = [
   {
     number: '01',
+    id: 'build',
     title: 'AI Agent & RAG System Design',
     subtitle:
       'Architecture and hands-on build of production agent systems: retrieval pipelines, tool use, memory, evaluation loops. From blank page to a system your team can run and extend.',
@@ -36,6 +41,7 @@ const services = [
   },
   {
     number: '02',
+    id: 'review',
     title: 'LLM System Review & Hardening',
     subtitle:
       'Your prototype works in the demo and breaks in production. I audit the full stack (evals, guardrails, cost, latency, failure modes) and hand you a prioritized, concrete fix list.',
@@ -44,6 +50,7 @@ const services = [
   },
   {
     number: '03',
+    id: 'cost',
     title: 'Cost & Latency Engineering',
     subtitle:
       'Model routing, semantic caching, prompt compression, token budgeting. The same conversation at a fraction of the cost, with the metrics to prove it held.',
@@ -52,6 +59,7 @@ const services = [
   },
   {
     number: '04',
+    id: 'team',
     title: 'Team Enablement',
     subtitle:
       'Working sessions that move your engineers from prompt-and-pray to production discipline (context engineering, eval harnesses, agent loops), built on your codebase, not toy examples.',
@@ -139,7 +147,6 @@ export default function WorkWithMe() {
     <div>
       <section className="wwm-hero" style={styles.hero}>
         <div className="wwm-hero__text">
-          <p className="rise" style={{ ...styles.eyebrow, '--i': 0 }}>Work With Me</p>
           <h1 className="rise" style={{ ...styles.h1, '--i': 1 }}>
             Ship AI systems that<br />
             <em className="swash" style={styles.h1em}>
@@ -210,15 +217,13 @@ export default function WorkWithMe() {
       </section>
 
       <section style={styles.section}>
-        <h2 style={styles.sectionTitle}>What I Do</h2>
+        <h2 style={styles.sectionTitle}>What I do</h2>
         <div style={styles.grid}>
           {services.map((s, i) => (
             <FadeIn key={s.number} delay={i * 60} className="grid-cell">
-              <article className="lift svc" style={styles.card}>
-                <div style={styles.accent} />
+              <article id={s.id} className="lift svc" style={styles.card}>
                 <div style={styles.content}>
                   <div style={styles.header}>
-                    <span style={styles.number}>{s.number}</span>
                     <h3 style={styles.title}>
                       {/* Stretched link: its ::after covers the card, so the whole card opens
                           the main post while the reading links below stay separately clickable. */}
@@ -238,7 +243,6 @@ export default function WorkWithMe() {
                       {s.reads.map((slug) => (
                         <li key={slug}>
                           <Link to={`/blog/${slug}`} onClick={() => track('workwithme_service_read_click')}>
-                            <span className="svc__num">{POST[slug].number}</span>
                             {POST[slug].title}
                           </Link>
                         </li>
@@ -254,7 +258,7 @@ export default function WorkWithMe() {
       </section>
 
       <section style={styles.section}>
-        <h2 style={styles.sectionTitle}>Why Me</h2>
+        <h2 style={styles.sectionTitle}>Why me</h2>
         <FadeIn>
           <figure className="wwm-specimen">
             <div className="wwm-specimen__frame" dangerouslySetInnerHTML={{ __html: guardrailsSvg }} role="img"
@@ -273,7 +277,7 @@ export default function WorkWithMe() {
       </section>
 
       <section style={styles.section}>
-        <h2 style={styles.sectionTitle}>How It Works</h2>
+        <h2 style={styles.sectionTitle}>How it works</h2>
         <div className="wwm-steps" style={styles.stepsGrid}>
           {steps.map((s, i) => (
             <FadeIn key={s.number} delay={i * 60} className="grid-cell">
@@ -329,17 +333,8 @@ const styles = {
     borderBottomStyle: 'solid',
     borderBottomColor: 'var(--border)',
   },
-  eyebrow: {
-    fontSize: 11,
-    fontWeight: 500,
-    color: 'var(--text-accent)',
-    letterSpacing: '0.08em',
-    marginBottom: 12,
-    textTransform: 'uppercase',
-    fontFamily: 'var(--font-mono)',
-  },
   h1: {
-    fontSize: 'clamp(40px, 4.6vw, 60px)',
+    fontSize: 'var(--fs-h1)',
     fontWeight: 400,
     color: 'var(--text-h)',
     lineHeight: 1.08,
@@ -352,7 +347,7 @@ const styles = {
     color: 'var(--text-accent)',
   },
   tagline: {
-    fontSize: 'clamp(16px, 1.25vw, 19px)',
+    fontSize: 'var(--fs-lede)',
     color: 'var(--text-p)',
     lineHeight: 1.65,
     marginBottom: 28,
@@ -368,13 +363,12 @@ const styles = {
     marginBottom: '3.5rem',
   },
   sectionTitle: {
-    fontSize: 11,
-    fontWeight: 700,
-    color: 'var(--text-muted)',
-    letterSpacing: '0.1em',
-    textTransform: 'uppercase',
-    marginBottom: 16,
-    fontFamily: 'var(--font-mono)',
+    fontSize: 'var(--fs-h2)',
+    fontWeight: 400,
+    lineHeight: 1.15,
+    color: 'var(--text-h)',
+    fontFamily: 'var(--font-display)',
+    marginBottom: 20,
   },
   grid: {
     display: 'grid',
@@ -391,12 +385,6 @@ const styles = {
     overflow: 'hidden',
     flex: 1,
   },
-  accent: {
-    width: 3,
-    flexShrink: 0,
-    background: 'var(--bg-accent-strong)',
-    borderRadius: '10px 0 0 10px',
-  },
   content: {
     flex: 1,
     padding: '24px 26px',
@@ -410,16 +398,8 @@ const styles = {
     gap: 6,
     marginBottom: 10,
   },
-  number: {
-    fontSize: 11,
-    fontWeight: 500,
-    color: 'var(--text-accent)',
-    fontFamily: 'var(--font-mono)',
-    letterSpacing: '0.02em',
-    flexShrink: 0,
-  },
   title: {
-    fontSize: 24,
+    fontSize: 'var(--fs-h3)',
     fontWeight: 400,
     color: 'var(--text-h)',
     lineHeight: 1.3,
@@ -427,13 +407,13 @@ const styles = {
     letterSpacing: '-0.01em',
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: 'var(--fs-read)',
     color: 'var(--text-p)',
     lineHeight: 1.65,
     marginBottom: 18,
   },
   proofNote: {
-    fontSize: 15,
+    fontSize: 'var(--fs-read)',
     color: 'var(--text-p)',
     lineHeight: 1.7,
     maxWidth: '65ch',
@@ -454,19 +434,19 @@ const styles = {
     flex: 1,
   },
   stepTitle: {
-    fontSize: 20,
-    fontWeight: 400,
+    fontSize: 'var(--fs-title)',
+    fontWeight: 600,
     color: 'var(--text-h)',
-    fontFamily: 'var(--font-display)',
+    fontFamily: 'var(--font-body)',
     marginBottom: 4,
   },
   stepText: {
-    fontSize: 14.5,
+    fontSize: 'var(--fs-ui)',
     color: 'var(--text-p)',
     lineHeight: 1.65,
   },
   closerTitle: {
-    fontSize: 'clamp(28px, 3vw, 40px)',
+    fontSize: 'var(--fs-h2)',
     fontWeight: 400,
     color: 'var(--text-h)',
     fontFamily: 'var(--font-display)',
@@ -474,7 +454,7 @@ const styles = {
     marginBottom: 10,
   },
   closerText: {
-    fontSize: 16,
+    fontSize: 'var(--fs-read)',
     color: 'var(--text-p)',
     lineHeight: 1.7,
     marginBottom: 24,

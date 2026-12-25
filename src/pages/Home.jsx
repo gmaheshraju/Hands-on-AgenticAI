@@ -9,7 +9,6 @@ export default function Home() {
     <div>
       <section className="home-hero hero-split">
         <div className="hero-split__text">
-          <p className="home-hero__eyebrow rise" style={{ '--i': 0 }}>System Design</p>
           <h1 className="home-hero__title rise" style={{ '--i': 1 }}>
             System Design<br />
             <em className="swash">

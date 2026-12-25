@@ -261,17 +261,17 @@ function SimulatorPanel() {
       </div>
 
       <div style={styles.simLog}>
-        {log.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: 13, textAlign: 'center', padding: '2rem 0' }}>Click "Send request" to start</p>}
+        {log.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: 'var(--fs-note)', textAlign: 'center', padding: '2rem 0' }}>Click "Send request" to start</p>}
         {log.map(entry => (
           <div key={entry.id} style={{ ...styles.simEntry, borderLeftColor: entry.allowed ? 'var(--text-success)' : 'var(--text-danger)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ ...styles.simDot, background: entry.allowed ? 'var(--text-success)' : 'var(--text-danger)' }} />
-              <span style={{ fontSize: 13, fontWeight: 500, color: entry.allowed ? 'var(--text-success)' : 'var(--text-danger)' }}>
+              <span style={{ fontSize: 'var(--fs-ui)', fontWeight: 500, color: entry.allowed ? 'var(--text-success)' : 'var(--text-danger)' }}>
                 {entry.allowed ? 'ALLOWED' : 'REJECTED'}
               </span>
-              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>#{entry.id} at {entry.time}</span>
+              <span style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)' }}>#{entry.id} at {entry.time}</span>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2, paddingLeft: 19 }}>{entry.detail}</p>
+            <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginTop: 2, paddingLeft: 19 }}>{entry.detail}</p>
           </div>
         ))}
       </div>
@@ -382,7 +382,7 @@ function RealSystemsPanel() {
                 {sys.name}
                 <span style={{ ...styles.algoChev, transform: ex ? 'rotate(180deg)' : 'rotate(0)' }}>▼</span>
               </p>
-              {ex && <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.7, marginTop: 10 }}>{sys.detail}</p>}
+              {ex && <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.7, marginTop: 10 }}>{sys.detail}</p>}
             </div>
           );
         })}
@@ -437,21 +437,21 @@ function AntiPatternsPanel() {
 const styles = {
 
   algoCard: { background: 'var(--bg-card)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', cursor: 'pointer', transition: 'all var(--dur) var(--ease)' },
-  algoName: { fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
-  algoChev: { fontSize: 10, color: 'var(--text-muted)', transition: 'transform var(--dur) var(--ease)' },
-  algoTldr: { fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5 },
+  algoName: { fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+  algoChev: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', transition: 'transform var(--dur) var(--ease)' },
+  algoTldr: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', lineHeight: 1.5 },
   algoDetail: { marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)' },
-  algoRow: { display: 'flex', gap: 10, marginBottom: 10, fontSize: 13, lineHeight: 1.6 },
-  algoLabel: { color: 'var(--text-muted)', minWidth: 90, flexShrink: 0, fontWeight: 500, fontSize: 12 },
+  algoRow: { display: 'flex', gap: 10, marginBottom: 10, fontSize: 'var(--fs-ui)', lineHeight: 1.6 },
+  algoLabel: { color: 'var(--text-muted)', minWidth: 90, flexShrink: 0, fontWeight: 500, fontSize: 'var(--fs-note)' },
   algoVal: { color: 'var(--text-p)' },
 
   simControls: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px' },
   simRow: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 },
-  simLabel: { fontSize: 13, fontWeight: 500, color: 'var(--text-p)', minWidth: 90, flexShrink: 0 },
-  simSelect: { flex: 1, padding: '6px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text-h)', fontSize: 13, fontFamily: 'inherit' },
+  simLabel: { fontSize: 'var(--fs-ui)', fontWeight: 500, color: 'var(--text-p)', minWidth: 90, flexShrink: 0 },
+  simSelect: { flex: 1, padding: '6px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text-h)', fontSize: 'var(--fs-ui)', fontFamily: 'inherit' },
   simRange: { flex: 1, accentColor: 'var(--text-accent)' },
-  simVal: { fontSize: 13, fontWeight: 600, color: 'var(--text-h)', minWidth: 40, textAlign: 'right' },
-  simBtn: { padding: '8px 18px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-accent)', background: 'var(--bg-accent)', color: 'var(--text-accent)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all var(--dur) var(--ease)' },
+  simVal: { fontSize: 'var(--fs-ui)', fontWeight: 600, color: 'var(--text-h)', minWidth: 40, textAlign: 'right' },
+  simBtn: { padding: '8px 18px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-accent)', background: 'var(--bg-accent)', color: 'var(--text-accent)', fontSize: 'var(--fs-note)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all var(--dur) var(--ease)' },
   simBtnDanger: { borderColor: 'var(--text-danger)', background: 'var(--bg-danger)', color: 'var(--text-danger)' },
   simBtnGhost: { borderColor: 'var(--border)', background: 'transparent', color: 'var(--text-muted)' },
   simLog: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '12px 16px', maxHeight: 320, overflowY: 'auto' },
@@ -459,7 +459,7 @@ const styles = {
   simDot: { display: 'inline-block', width: 8, height: 8, borderRadius: '50%' },
 
   anti: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 10 },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 13, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 13, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-ui)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };

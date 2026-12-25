@@ -262,6 +262,12 @@ export default function AgentMachine() {
             {traced && run.faults.length > 1 && <ul>{run.faults.map((f) => <li key={f.text}>{f.text}</li>)}</ul>}
             <p className="am__detail">{result.text}</p>
             {!pulledOnce && <FirstPulls onPull={press} />}
+            {pulled.length > 0 && result.tone === 'bad' && (
+              <p className="am__invite">
+                Could this happen to your agent?{' '}
+                <Link to={`/work-with-me?part=${pulled[0]}`} className="link-draw" onClick={() => window.clarity?.('event', `machine_invite_${pulled[0]}`)}>Ask me to check it</Link>
+              </p>
+            )}
           </div>
         )}
 

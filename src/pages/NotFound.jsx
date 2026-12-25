@@ -27,15 +27,14 @@ export default function NotFound() {
 const styles = {
   wrap: { maxWidth: 640, padding: '3rem 0 5rem' },
   code: {
-    fontFamily: 'var(--font-mono)',
-    fontSize: 11,
-    letterSpacing: '0.14em',
+    fontFamily: 'var(--font-body)',
+    fontSize: 'var(--fs-note)',
     color: 'var(--text-accent)',
     marginBottom: 14,
   },
   h1: {
     fontFamily: 'var(--font-display)',
-    fontSize: 'clamp(36px, 5vw, 52px)',
+    fontSize: 'var(--fs-h1)',
     fontWeight: 400,
     lineHeight: 1.08,
     letterSpacing: '-0.02em',
@@ -43,6 +42,6 @@ const styles = {
     marginBottom: 18,
   },
   em: { fontStyle: 'italic', color: 'var(--text-accent)' },
-  text: { fontSize: 15, color: 'var(--text-p)', lineHeight: 1.75, marginBottom: 26 },
+  text: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', lineHeight: 1.75, marginBottom: 26 },
   links: { display: 'flex', flexWrap: 'wrap', gap: 10 },
 };

@@ -152,10 +152,10 @@ export default function AgentSystemDesign() {
       <div hidden={tab !== 5}><AntiPatternsPanel /></div>
 
       <FadeIn><div style={{ marginTop: 48, padding: '24px 28px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' }}>
-        <p style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8 }}>Hands-On Project</p>
-        <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>PR Review Agent</p>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep dive into production patterns.</p>
-        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/01-agent-system-design.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
+        <p style={{ fontSize: 'var(--fs-note)', fontFamily: 'var(--font-body)', color: 'var(--text-accent)', marginBottom: 8 }}>Hands-On Project</p>
+        <p style={{ fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginBottom: 6 }}>PR Review Agent</p>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: 12 }}>Build the real thing. Production-grade project brief with architecture requirements, evaluation criteria, and deep dive into production patterns.</p>
+        <a href="https://github.com/gmaheshraju/Hands-on-AgenticAI/blob/main/projects/01-agent-system-design.md" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-accent)', textDecoration: 'none', fontWeight: 500 }}>View project brief on GitHub →</a>
       </div></FadeIn>
     </div>
   );
@@ -462,20 +462,20 @@ function ArchitecturePanel() {
       <ConceptNote />
 
       <div style={{ background: 'var(--bg-code)', borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', borderRightWidth: 1, borderRightStyle: 'solid', borderRightColor: 'var(--border)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--bg-accent-strong)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 16 }}>
-        <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>MAHESH'S FRAMEWORK</p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 8 }}>
+        <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 6, fontFamily: 'var(--font-body)', }}>Mahesh's framework</p>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 8 }}>
           I structure my agent as three specialized agents working together through an <strong>e-Commerce customer support</strong> use case:
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
           <strong>1. Router Agent.</strong> Classifies user intent (product question vs order issue vs complaint) and routes to the right specialist.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
           <strong>2. Q&A Agent (the "Brain/CEO").</strong> Handles knowledge-grounded responses using RAG over the product catalog and help articles. This is the agent that actually talks to the user.
         </p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 4 }}>
           <strong>3. Planner Agent.</strong> Decomposes complex multi-step tasks (returns, exchanges, account changes) into executable action sequences with function calls.
         </p>
-        <p style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6, marginTop: 8, fontStyle: 'italic' }}>
+        <p style={{ fontSize: 'var(--fs-note)', color: 'var(--text-muted)', lineHeight: 1.6, marginTop: 8, fontStyle: 'italic' }}>
           These are three system prompts with different tool sets, potentially running on the same LLM, not three models. The architecture decision is about context isolation and tool scoping, not model count.
         </p>
       </div>
@@ -505,8 +505,8 @@ function ArchitecturePanel() {
         "What matters is not that you'd use LangChain. Senior engineers look for reasoning about the tradeoffs: why ReAct over plan-and-execute, why you'd cap iterations at 5, why you need both input and output guards. The framework choice is the last sentence; the architecture reasoning is what shows depth."
       </Insight></FadeIn>
 
-      <h3 style={{ fontSize: 17, fontWeight: 600, color: 'var(--text-h)', marginTop: 40, marginBottom: 8, letterSpacing: '-0.01em' }}>The 10 harness primitives</h3>
-      <p style={{ fontSize: 13, color: 'var(--text-p)', marginBottom: 16, lineHeight: 1.7 }}>
+      <h3 style={{ fontSize: 'var(--fs-read)', fontWeight: 600, color: 'var(--text-h)', marginTop: 40, marginBottom: 8, letterSpacing: '-0.01em' }}>The 10 harness primitives</h3>
+      <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', marginBottom: 16, lineHeight: 1.7 }}>
         The 5-layer architecture above describes how data flows through an agent. The harness primitives describe what you actually build around the model. Every production agent decomposes into these 10 layers, and when something breaks, the fix lives in one of them.
       </p>
 
@@ -515,7 +515,7 @@ function ArchitecturePanel() {
       </Insight></FadeIn>
 
       <FadeIn><div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', marginBottom: 16 }}>
-        <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 12, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>10 HARNESS PRIMITIVES</p>
+        <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 12, fontFamily: 'var(--font-body)', }}>10 HARNESS PRIMITIVES</p>
 
         {[
           { n: '01', name: 'Instructions', desc: 'Who the model is, constraints, rules. System prompt, persona, behavioral boundaries.' },
@@ -529,8 +529,8 @@ function ArchitecturePanel() {
           { n: '09', name: 'Skills & Procedures', desc: 'Reusable workflows loaded at the right time. Parameterized routines, not one-off prompts.' },
           { n: '10', name: 'Verification & Observability', desc: 'Tests, traces, cost tracking. How you know the agent did the right thing.' },
         ].map(({ n, name, desc }) => (
-          <div key={n} style={{ display: 'flex', gap: 12, marginBottom: 8, fontSize: 13, lineHeight: 1.6 }}>
-            <span style={{ color: 'var(--text-accent)', fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 600, minWidth: 24, flexShrink: 0, paddingTop: 2 }}>{n}</span>
+          <div key={n} style={{ display: 'flex', gap: 12, marginBottom: 8, fontSize: 'var(--fs-ui)', lineHeight: 1.6 }}>
+            <span style={{ color: 'var(--text-accent)', fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-note)', fontWeight: 600, minWidth: 24, flexShrink: 0, paddingTop: 2 }}>{n}</span>
             <div>
               <span style={{ fontWeight: 600, color: 'var(--text-h)' }}>{name}</span>
               <span style={{ color: 'var(--text-muted)' }}>: {desc}</span>
@@ -540,8 +540,8 @@ function ArchitecturePanel() {
       </div></FadeIn>
 
       <FadeIn delay={80}><div style={{ background: 'var(--bg-code)', borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', borderRightWidth: 1, borderRightStyle: 'solid', borderRightColor: 'var(--border)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--bg-accent-strong)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 16 }}>
-        <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>THE POSTMORTEM LOOP</p>
-        <p style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
+        <p style={{ fontSize: 'var(--fs-note)', fontWeight: 600, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-body)', }}>The postmortem loop</p>
+        <p style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 10 }}>
           Every agent failure maps to a harness fix. The discipline is converting failures into infrastructure, not prompt patches:
         </p>
         {[
@@ -552,7 +552,7 @@ function ArchitecturePanel() {
           { failure: 'Recurring correction', fix: 'memory' },
           { failure: 'Repeated workflow', fix: 'skill' },
         ].map(({ failure, fix }) => (
-          <p key={failure} style={{ fontSize: 13, color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 2 }}>
+          <p key={failure} style={{ fontSize: 'var(--fs-ui)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 2 }}>
             <span style={{ color: 'var(--text-muted)' }}>{failure}</span>{' → '}
             <span style={{ fontWeight: 600, color: 'var(--text-h)' }}>{fix}</span>
           </p>
@@ -846,22 +846,21 @@ function AntiPatternsPanel() {
 
 const styles = {
   back: {
-    fontSize: 12,
+    fontSize: 'var(--fs-note)',
     color: 'var(--text-muted)',
     textDecoration: 'none',
     display: 'inline-block',
     marginBottom: 16,
-    fontFamily: 'var(--font-mono)',
-    letterSpacing: '0.02em',
+    fontFamily: 'var(--font-body)',
   },
-  eyebrow: { fontSize: 11, fontWeight: 500, color: 'var(--text-accent)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 8, fontFamily: 'var(--font-mono)' },
-  h1: { fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
-  subtitle: { fontSize: 'clamp(16px, 1.3vw, 18px)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
-  source: { fontSize: 12, color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
+  eyebrow: { fontSize: 'var(--fs-note)', fontWeight: 500, color: 'var(--text-accent)', marginBottom: 8, fontFamily: 'var(--font-body)' },
+  h1: { fontSize: 'var(--fs-h1)', fontWeight: 400, color: 'var(--text-h)', lineHeight: 1.08, marginBottom: 16, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' },
+  subtitle: { fontSize: 'var(--fs-lede)', color: 'var(--text-p)', lineHeight: 1.65, marginBottom: 28, maxWidth: '62ch' },
+  source: { fontSize: 'var(--fs-note)', color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 },
   sourceLink: { color: 'var(--text-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' },
 
-  sh: { fontSize: 'clamp(24px, 2.4vw, 30px)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
-  ss: { fontSize: 16, color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
+  sh: { fontSize: 'var(--fs-h2)', fontWeight: 400, color: 'var(--text-h)', marginTop: 8, marginBottom: 10, lineHeight: 1.2, fontFamily: 'var(--font-display)', letterSpacing: '-0.01em' },
+  ss: { fontSize: 'var(--fs-read)', color: 'var(--text-p)', marginBottom: 24, lineHeight: 1.7, maxWidth: '65ch' },
 
   systemCard: {
     background: 'var(--bg-card)',
@@ -871,17 +870,17 @@ const styles = {
     marginBottom: 12,
   },
   systemName: {
-    fontSize: 15,
+    fontSize: 'var(--fs-read)',
     fontWeight: 600,
     color: 'var(--text-h)',
     marginBottom: 10,
-    fontFamily: 'var(--font-display)',
+    fontFamily: 'var(--font-body)',
   },
   systemDetail: {
     display: 'flex',
     gap: 12,
     marginBottom: 8,
-    fontSize: 13,
+    fontSize: 'var(--fs-ui)',
     lineHeight: 1.6,
   },
   sysLabel: {
@@ -889,9 +888,8 @@ const styles = {
     minWidth: 80,
     flexShrink: 0,
     fontWeight: 600,
-    fontSize: 11,
-    fontFamily: 'var(--font-mono)',
-    letterSpacing: '0.02em',
+    fontSize: 'var(--fs-note)',
+    fontFamily: 'var(--font-body)',
     paddingTop: 2,
   },
   sysVal: { color: 'var(--text-p)' },
@@ -903,7 +901,7 @@ const styles = {
     padding: '16px 18px',
     marginBottom: 10,
   },
-  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 15, color: 'var(--text-p)', lineHeight: 1.6 },
-  better: { fontSize: 15, color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
+  strike: { textDecoration: 'line-through', opacity: 0.5, fontSize: 'var(--fs-read)', color: 'var(--text-p)', lineHeight: 1.6 },
+  better: { fontSize: 'var(--fs-read)', color: 'var(--text-h)', fontWeight: 500, lineHeight: 1.6, marginTop: 6 },
   dot: { display: 'inline-block', width: 7, height: 7, borderRadius: '50%', marginRight: 8, verticalAlign: 'middle' },
 };
