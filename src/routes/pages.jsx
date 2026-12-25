@@ -36,6 +36,7 @@ export const PAGE_ROUTES = [
   { path: '/distributed-systems', page: 'DistributedSystems' },
   { path: '/blog', page: 'Blog' },
   { path: '/visual-learning', page: 'VisualLearning' },
+  { path: '/field-notes', page: 'FieldNotes' },
   { path: '/diagrams', page: 'Diagrams' },
   { path: '/work-with-me', page: 'WorkWithMe' },
   { path: '/blog/ai-agent-system-design', page: 'blog/AgentSystemDesign' },

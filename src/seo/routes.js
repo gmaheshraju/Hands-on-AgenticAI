@@ -37,6 +37,14 @@ export const ROUTES = [
   },
 
   {
+    path: '/field-notes',
+    title: 'What Broke in My Own Agents',
+    description:
+      'Two real incidents from an AI system I run in production: a safety check that had never run, and a true alarm an agent called noise. What I found and what I changed.',
+    priority: '0.9',
+    changefreq: 'monthly',
+  },
+  {
     path: '/visual-learning',
     title: 'Agentic Visual Learning: An AI Agent You Can Break',
     description:

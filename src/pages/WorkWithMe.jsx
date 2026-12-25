@@ -19,6 +19,7 @@ function inquirySubject() {
   const q = new URLSearchParams(window.location.search);
   const part = PART[q.get('part')];
   if (part) return `Project inquiry (my agent and the ${part.name.toLowerCase()})`;
+  if (q.get('from') === 'notes') return 'Project inquiry (find what broke in my agent)';
   if (q.get('from') === 'post') {
     return 'Project inquiry (from the playbook)';
   }
@@ -272,7 +273,8 @@ export default function WorkWithMe() {
         <p style={styles.proofNote}>
           The playbook on this site isn&rsquo;t theory I collected. It&rsquo;s the
           decision frameworks behind systems I operate every day. You get the
-          engineer who wrote it, embedded in your problem.
+          engineer who wrote it, embedded in your problem. It has not always gone well,
+          and <Link to="/field-notes" className="link-draw">I write that down too</Link>.
         </p>
       </section>
 

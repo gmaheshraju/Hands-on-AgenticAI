@@ -98,6 +98,17 @@ export default function Blog() {
         </div>
       </section>
 
+      <section className="notes-tease" aria-labelledby="tease">
+        <h2 id="tease">From my own system</h2>
+        <p>
+          One of my safety checks had never run, not even once. Months later an agent called a true alarm
+          “noise”, and 559 of 560 stored lists turned out to be empty.
+        </p>
+        <Link to="/field-notes" className="link-draw" onClick={() => track('home_field_notes_click')}>
+          What broke, and what I changed <span aria-hidden="true">&rarr;</span>
+        </Link>
+      </section>
+
       <WorkInvite />
     </div>
   );

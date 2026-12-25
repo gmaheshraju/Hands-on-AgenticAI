@@ -146,6 +146,7 @@ function Footer() {
               <li><Link to="/">Agentic AI Playbook</Link></li>
               <li><Link to="/home">System Design Playbook</Link></li>
               <li><Link to="/visual-learning">Agentic visual learning</Link></li>
+              <li><Link to="/field-notes">What broke in my own agents</Link></li>
               <li><Link to="/diagrams">Architecture diagrams</Link></li>
               <li><a href={PROJECTS_REPO} {...ext}>31 projects on GitHub</a></li>
             </ul>
